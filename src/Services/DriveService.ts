@@ -19,6 +19,10 @@ export class DriveService extends DriveServiceBase {
         if (!catalogItems)
             throw new Error("No catalog items found!");
 
+        catalogItems.forEach(item => {
+            item.genres = item.genres ? Array.from(item.genres) : [];
+        });
+
         return catalogItems;
     }
 
