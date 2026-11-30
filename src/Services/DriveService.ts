@@ -5,6 +5,7 @@ import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { AppSettings } from "../Models/AppSettings";
 import { DriveServiceBase } from "./DriveServiceBase";
 import { GenericLogger } from "./GenericLogger";
+import { PropertyService, PropertyType } from "./PropertyService";
 
 export class DriveService extends DriveServiceBase {
     override log(severity: LogSeverity, message: string): void {
@@ -12,7 +13,8 @@ export class DriveService extends DriveServiceBase {
     }
 
     public getCatalogItems() : CatalogItem[] {
-        const catalogItems = this.get<CatalogItem[]>(ScriptPropertiesKeyVault.catalogStorageFilename);
+        const fileName = PropertyService.getProperty<string>(ScriptPropertiesKeyVault.catalogStorageFilename, "string", PropertyType.Script);
+        const catalogItems = this.get<CatalogItem[]>(fileName);
 
         if (!catalogItems)
             throw new Error("No catalog items found!");
