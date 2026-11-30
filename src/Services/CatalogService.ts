@@ -1,5 +1,7 @@
 import { CatalogItem } from "../Interfaces/ICatalogItem";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { DateHelper } from "../Misc/DateHelper";
+import { CatalogSummary } from "../Models/CatalogSummary";
 import { DriveService } from "./DriveService";
 import { GenericLogger } from "./GenericLogger";
 
@@ -19,7 +21,7 @@ export class CatalogService implements ILogable {
         GenericLogger.addLog(this.constructor.name, message, severity);
     }
 
-    public getSummaries() : Map<string, CatalogItem[]> {
+    public getSummaries() : CatalogSummary {
         const catalogItems = this._driveService.getCatalogItems();
         const summaryMap = new Map<string, CatalogItem[]>();
 
@@ -35,7 +37,10 @@ export class CatalogService implements ILogable {
                 summaryMap.set(categoryName, filteredItems);
             });
         
-        return summaryMap;
+        return new CatalogSummary({
+            catalogItemTypeMap: summaryMap,
+            runDateStr: DateHelper.getFormattedDateStr(new Date(), "yyyy.MM.dd")
+        });
     }
 
     private _getCatalogItemCategoryName(category: string) : string {

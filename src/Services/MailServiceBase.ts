@@ -10,16 +10,22 @@ export abstract class MailServiceBase<T> implements ILogable {
     public abstract sendSummary(summary: T) : void;
 
     protected send(summary: T, templateName: string, subject: string) : void {
-        const htmlTemplate = this._getHtmlTemplate(templateName, summary);
-        const htmlOutput = htmlTemplate.evaluate().getContent();
+        try {
+            const htmlTemplate = this._getHtmlTemplate(templateName, summary);
+            const htmlOutput = htmlTemplate.evaluate().getContent();
 
-        MailApp.sendEmail({
-            to: Session.getActiveUser().getEmail(),
-            subject: subject,
-            htmlBody: htmlOutput
-        });
+            MailApp.sendEmail({
+                to: Session.getActiveUser().getEmail(),
+                subject: subject,
+                htmlBody: htmlOutput
+            });
 
-        this.log(LogSeverity.Info, `Summary email sent. - Subject: ${subject}`);
+            this.log(LogSeverity.Info, `Summary email sent. - Subject: ${subject}`);
+        }
+        catch (e: any) {
+            this.log(LogSeverity.Error, e.message);
+            throw e;
+        }
     }
 
     private _getHtmlTemplate(templateName: string, summary: T) : GoogleAppsScript.HTML.HtmlTemplate {
