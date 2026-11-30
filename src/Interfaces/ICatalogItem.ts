@@ -1,5 +1,3 @@
-import { CatalogCategory } from "../Enums/CatalogCategory";
-
 interface ICatalogItemMap {
     movie: IMovieCatalogItem;
     series: ISeriesCatalogItem;
@@ -11,8 +9,8 @@ export type CatalogItem = {
 }[keyof ICatalogItemMap];
 
 export interface ICatalogItem {
+    $type: string;
     originalTitle: string;
-    category: CatalogCategory;
     publishedDate: Date;
 }
 

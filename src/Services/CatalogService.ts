@@ -1,8 +1,12 @@
-import { CatalogCategory } from "../Enums/CatalogCategory";
 import { CatalogItem } from "../Interfaces/ICatalogItem";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { DriveService } from "./DriveService";
 import { GenericLogger } from "./GenericLogger";
+
+enum CatalogCategory {
+    Movie = "movie",
+    Series = "series"
+}
 
 export class CatalogService implements ILogable {
     private readonly _driveService: DriveService;
@@ -24,8 +28,8 @@ export class CatalogService implements ILogable {
             .forEach(key => {
                 const category = CatalogCategory[key as keyof typeof CatalogCategory];
 
-                const filteredItems = catalogItems.filter(c => c.category === category);
-                this.log(LogSeverity.Info, `${CatalogCategory[category]} found: ${filteredItems.length}`);
+                const filteredItems = catalogItems.filter(c => c.$type == category);
+                this.log(LogSeverity.Info, `${category} found: ${filteredItems.length}`);
 
                 const categoryName = this._getCatalogItemCategoryName(category);
                 summaryMap.set(categoryName, filteredItems);
@@ -34,7 +38,7 @@ export class CatalogService implements ILogable {
         return summaryMap;
     }
 
-    private _getCatalogItemCategoryName(category: CatalogCategory) : string {
+    private _getCatalogItemCategoryName(category: string) : string {
         try {
             switch (category) {
                 case CatalogCategory.Movie: return "Movies";
