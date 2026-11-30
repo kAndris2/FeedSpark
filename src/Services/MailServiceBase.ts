@@ -1,4 +1,5 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { SummaryIcons } from "../Misc/SummaryIcons";
 import { GenericLogger } from "./GenericLogger";
 
 export abstract class MailServiceBase<T> implements ILogable {
@@ -24,6 +25,7 @@ export abstract class MailServiceBase<T> implements ILogable {
     private _getHtmlTemplate(templateName: string, summary: T) : GoogleAppsScript.HTML.HtmlTemplate {
         const template = HtmlService.createTemplateFromFile(`Templates/${templateName}`);
         template.summary = summary;
+        template.icons = SummaryIcons;
 
         return template;
     }

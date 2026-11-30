@@ -1,6 +1,6 @@
 import { CatalogCategory } from "../Enums/CatalogCategory";
 
-export interface ICatalogItemMap {
+interface ICatalogItemMap {
     movie: IMovieCatalogItem;
     series: ISeriesCatalogItem;
 }
