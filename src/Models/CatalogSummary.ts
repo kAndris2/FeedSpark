@@ -4,7 +4,6 @@ import { ISummary } from "../Interfaces/ISummary";
 export class CatalogSummary implements ISummary {
     catalogItemTypeMap!: Map<string, CatalogItem[]>;
     runDateStr!: string;
-    catalogItemCount!: number;
 
     count() : number {
         return Array.from(this.catalogItemTypeMap.values())
