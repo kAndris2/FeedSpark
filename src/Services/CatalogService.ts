@@ -1,4 +1,4 @@
-import { CatalogItem } from "../Interfaces/ICatalogItem";
+import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { DateHelper } from "../Misc/DateHelper";
 import { CatalogSummary } from "../Models/CatalogSummary";
@@ -23,7 +23,7 @@ export class CatalogService implements ILogable {
 
     public getSummaries() : CatalogSummary {
         const catalogItems = this._driveService.getCatalogItems();
-        const summaryMap = new Map<string, CatalogItem[]>();
+        const summaryMap = new Map<string, CatalogItemUnion[]>();
 
         Object.keys(CatalogCategory)
             .filter(key => isNaN(Number(key)))

@@ -3,7 +3,7 @@ interface ICatalogItemMap {
     series: ISeriesCatalogItem;
 }
 
-export type CatalogItem = {
+export type CatalogItemUnion = {
     [K in keyof ICatalogItemMap]:
         ICatalogItemMap[K] & { $type: K }
 }[keyof ICatalogItemMap];

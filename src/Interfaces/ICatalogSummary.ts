@@ -1,6 +1,6 @@
-import { CatalogItem } from "./ICatalogItem";
+import { CatalogItemUnion } from "./ICatalogItem";
 
 export interface ICatalogSummary {
-    catalogItemTypeMap: Map<string, CatalogItem[]>;
+    catalogItemTypeMap: Map<string, CatalogItemUnion[]>;
     runDateStr: string;
 }

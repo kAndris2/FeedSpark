@@ -1,5 +1,5 @@
 import { IAppSettings } from "../Interfaces/IAppSettings";
-import { CatalogItem } from "../Interfaces/ICatalogItem";
+import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
 import { LogSeverity } from "../Interfaces/ILogable";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { AppSettings } from "../Models/AppSettings";
@@ -12,9 +12,9 @@ export class DriveService extends DriveServiceBase {
         GenericLogger.addLog(this.constructor.name, message, severity);
     }
 
-    public getCatalogItems() : CatalogItem[] {
+    public getCatalogItems() : CatalogItemUnion[] {
         const fileName = PropertyService.getProperty<string>(ScriptPropertiesKeyVault.catalogStorageFilename, "string", PropertyType.Script);
-        const catalogItems = this.get<CatalogItem[]>(fileName);
+        const catalogItems = this.get<CatalogItemUnion[]>(fileName);
 
         if (!catalogItems)
             throw new Error("No catalog items found!");
