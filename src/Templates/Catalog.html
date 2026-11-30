@@ -54,12 +54,17 @@
                                             <td valign="top" style="padding:12px;">
 
                                                 <div style="font-size:16px;font-weight:bold;line-height:1.4;color:#ffffff;margin-bottom:6px;">
-                                                    <?= item.titleInfo.primaryTitle ?>
-                                                    <? if (item.titleInfo.secondaryTitle) { ?>
-                                                        <span style="font-size:12px;font-weight:normal;color:#9ca3af;">
-                                                            <?= item.titleInfo.secondaryTitle ?>
-                                                        </span>
-                                                    <? } ?>
+                                                    <? if (item.titleInfo) { ?>
+                                                        <?= item.titleInfo.primaryTitle ?>
+
+                                                        <? if (item.titleInfo.secondaryTitle) { ?>
+                                                            <span style="font-size:12px;font-weight:normal;color:#9ca3af;">
+                                                                (<?= item.titleInfo.secondaryTitle ?>)
+                                                            </span>
+                                                        <? } ?>
+                                                    <? } else { ?>
+                                                        <?= item.originalTitle ?>
+                                                    <? } ?> 
                                                 </div>
 
                                                 <table width="100%" cellpadding="0" cellspacing="0" style="font-size:11px;color:#9ca3af;margin-bottom:6px;background:#020617;border-radius:12px;">
