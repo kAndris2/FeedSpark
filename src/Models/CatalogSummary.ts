@@ -4,7 +4,6 @@ import { ISummary } from "../Interfaces/ISummary";
 
 export class CatalogSummary implements ISummary, ICatalogSummary {
     catalogItemTypeMap!: Map<string, CatalogItemUnion[]>;
-    runDateStr!: string;
 
     constructor(summary: ICatalogSummary) {
         Object.assign(this, summary);

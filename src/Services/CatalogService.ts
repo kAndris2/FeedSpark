@@ -1,6 +1,5 @@
 import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
-import { DateHelper } from "../Misc/DateHelper";
 import { CatalogSummary } from "../Models/CatalogSummary";
 import { DriveService } from "./DriveService";
 import { GenericLogger } from "./GenericLogger";
@@ -38,8 +37,7 @@ export class CatalogService implements ILogable {
             });
         
         return new CatalogSummary({
-            catalogItemTypeMap: summaryMap,
-            runDateStr: DateHelper.getFormattedDateStr(new Date(), "yyyy.MM.dd")
+            catalogItemTypeMap: summaryMap
         });
     }
 
