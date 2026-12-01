@@ -1,4 +1,5 @@
 import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
+import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { CatalogSummary } from "../Models/CatalogSummary";
 import { DriveService } from "./DriveService";
@@ -11,9 +12,11 @@ enum CatalogCategory {
 
 export class CatalogService implements ILogable {
     private readonly _driveService: DriveService;
+    private readonly _catalogSettings: ICatalogSettings;
 
-    constructor(driveService: DriveService) {
+    constructor(driveService: DriveService, catalogSettings: ICatalogSettings) {
         this._driveService = driveService;
+        this._catalogSettings = catalogSettings;
     }
 
     log(severity: LogSeverity, message: string): void {
@@ -21,7 +24,7 @@ export class CatalogService implements ILogable {
     }
 
     public getSummaries() : CatalogSummary {
-        const catalogItems = this._driveService.getCatalogItems();
+        const catalogItems = this._getRelevantCatalogItems();
         const summaryMap = new Map<string, CatalogItemUnion[]>();
 
         Object.keys(CatalogCategory)
@@ -39,6 +42,20 @@ export class CatalogService implements ILogable {
         return new CatalogSummary({
             catalogItemTypeMap: summaryMap
         });
+    }
+
+    private _getRelevantCatalogItems() : CatalogItemUnion[] {
+        const catalogItems = this._driveService.getCatalogItems();
+        const genreBlackList = new Set(this._catalogSettings.genreBlackList);
+
+         return catalogItems
+            .filter(item => !item.genres.some(genre => genreBlackList.has(genre)))
+            .filter(item => !this._catalogSettings.preferredLanguage
+                || this._catalogSettings.preferredLanguage === '*'
+                || item.language === this._catalogSettings.preferredLanguage)
+            .filter(item => item.$type !== 'movie'
+                || item.releaseYear === 0
+                || item.releaseYear >= this._catalogSettings.minimumMovieReleaseYearFilter);
     }
 
     private _getCatalogItemCategoryName(category: string) : string {

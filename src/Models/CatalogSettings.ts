@@ -15,7 +15,7 @@ export class CatalogSettings implements ICatalogSettings, ISelfConstructible<ICa
     createDefault(): ICatalogSettings {
         return {
             genreBlackList: [],
-            preferredLanguage: "",
+            preferredLanguage: "*",
             minimumMovieReleaseYearFilter: 0
         };
     }

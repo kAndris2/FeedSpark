@@ -74,7 +74,7 @@ function catalogReaderEntry() {
     try {
         AppInitializer.initialize();
 
-        const summary = new CatalogService(driveService)
+        const summary = new CatalogService(driveService, configBase.catalogSettings)
             .getSummaries();
         new CatalogMailService()
             .sendSummary(summary);
