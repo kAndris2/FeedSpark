@@ -17,6 +17,7 @@ export interface ICatalogItem {
 export interface IVideoCatalogItem extends ICatalogItem {
     quality: string;
     posterUrl: string;
+    backdropUrl: string;
     rate: number;
     genres: string[];
     titleInfo: ITitleInfo;
