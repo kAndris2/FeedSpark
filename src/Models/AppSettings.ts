@@ -6,11 +6,14 @@ import { AiStudioSettings } from "./AiStudioSettings";
 import { YoutubeSettings } from "./YoutubeSettings";
 import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
 import { LoggerSettings } from "./LoggerSettings";
+import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
+import { CatalogSettings } from "./CatalogSettings";
 
 export class AppSettings implements IAppSettings, ISelfConstructible<IAppSettings> {
     loggerSettings!: ILoggerSettings;
     aiStudioSettings!: IAiStudioSettings;
     youtubeSettings!: IYoutubeSettings;
+    catalogSettings!: ICatalogSettings;
 
     constructor(settings?: IAppSettings) {
         if (!settings) return;
@@ -24,7 +27,8 @@ export class AppSettings implements IAppSettings, ISelfConstructible<IAppSetting
         return {
             loggerSettings: new LoggerSettings().createDefault(),
             aiStudioSettings: new AiStudioSettings().createDefault(),
-            youtubeSettings: new YoutubeSettings().createDefault()
+            youtubeSettings: new YoutubeSettings().createDefault(),
+            catalogSettings: new CatalogSettings().createDefault()
         };
     }
 }
