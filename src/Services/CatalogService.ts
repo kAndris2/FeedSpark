@@ -47,8 +47,10 @@ export class CatalogService implements ILogable {
     private _getRelevantCatalogItems() : CatalogItemUnion[] {
         const catalogItems = this._driveService.getCatalogItems();
         const genreBlackList = new Set(this._catalogSettings.genreBlackList);
+        const typeFilter = new Set(this._catalogSettings.typeFilter);
 
          return catalogItems
+            .filter(item => typeFilter.has(item.$type))
             .filter(item => !item.genres.some(genre => genreBlackList.has(genre)))
             .filter(item => !this._catalogSettings.preferredLanguage
                 || this._catalogSettings.preferredLanguage === '*'

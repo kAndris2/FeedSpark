@@ -3,6 +3,7 @@ import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
 
 export class CatalogSettings implements ICatalogSettings, ISelfConstructible<ICatalogSettings> {
     genreBlackList!: string[];
+    typeFilter!: string[];
     preferredLanguage!: string;
     minimumMovieReleaseYearFilter!: number;
 
@@ -14,6 +15,10 @@ export class CatalogSettings implements ICatalogSettings, ISelfConstructible<ICa
 
     createDefault(): ICatalogSettings {
         return {
+            typeFilter: [ 
+                "movie",
+                "series"
+            ],
             genreBlackList: [],
             preferredLanguage: "*",
             minimumMovieReleaseYearFilter: 0
