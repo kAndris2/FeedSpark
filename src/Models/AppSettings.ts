@@ -21,6 +21,7 @@ export class AppSettings implements IAppSettings, ISelfConstructible<IAppSetting
         this.loggerSettings = new LoggerSettings(settings.loggerSettings);
         this.aiStudioSettings = new AiStudioSettings(settings.aiStudioSettings);
         this.youtubeSettings = new YoutubeSettings(settings.youtubeSettings);
+        this.catalogSettings = new CatalogSettings(settings.catalogSettings);
     }
 
     createDefault(): IAppSettings {
