@@ -10,8 +10,6 @@ export type CatalogItemUnion = {
 
 export interface ICatalogItem {
     $type: string;
-    originalTitle: string;
-    publishedDate: Date;
 }
 
 export interface IVideoCatalogItem extends ICatalogItem {
