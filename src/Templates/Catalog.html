@@ -73,7 +73,7 @@
                                                             <? if (item.$type === 'movie') { ?>
                                                                 <?= icons.release ?> <?= item.releaseYear ?>
                                                             <? } else if (item.$type === 'series') { ?>
-                                                                <?= icons.season ?> <?= item.season ?>
+                                                                <?= icons.season ?> <?= item.season.replace(/;/g, ',') ?>
                                                             <? } else { ?>
                                                                 <?= icons.warning ?> N/A
                                                             <? } ?> 
