@@ -54,7 +54,7 @@ export class CatalogService implements ILogable {
             .filter(item => !item.genres.some(genre => genreBlackList.has(genre)))
             .filter(item => !this._catalogSettings.preferredLanguage
                 || this._catalogSettings.preferredLanguage === '*'
-                || item.language.toLowerCase() === this._catalogSettings.preferredLanguage.toLowerCase())
+                || item.language.toLowerCase().includes(this._catalogSettings.preferredLanguage.toLowerCase()))
             .filter(item => item.$type !== 'movie'
                 || item.releaseYear === 0
                 || item.releaseYear >= this._catalogSettings.minimumMovieReleaseYearFilter);
