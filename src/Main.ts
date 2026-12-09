@@ -1,6 +1,8 @@
 import { IAppSettings } from "./Interfaces/IAppSettings";
 import { LogSeverity } from "./Interfaces/ILogable";
 import { YoutubeSettings } from "./Models/YoutubeSettings";
+import { CatalogMailService } from "./Services/CatalogMailService";
+import { CatalogService } from "./Services/CatalogService";
 import { DriveService } from "./Services/DriveService";
 import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";
@@ -9,12 +11,13 @@ import { YoutubeChannelClassifier } from "./Services/YoutubeChannelClassifier";
 import { YoutubeMailService } from "./Services/YoutubeMailService";
 import { YoutubeRssProcessor } from "./Services/YoutubeRssProcessor";
 
+const driveService = new DriveService();
 let configBase: IAppSettings;
 let loggerDriveService: LoggerDriveService;
 
 class AppInitializer {
     static initialize() {
-        configBase = new DriveService().getConfiguration();
+        configBase = driveService.getConfiguration();
         loggerDriveService = new LoggerDriveService(configBase.loggerSettings);
     }
 }
@@ -54,6 +57,27 @@ function youtubeTopicSelectorEntry() {
         const channelClassifier = new YoutubeChannelClassifier(config, aiService);
 
         channelClassifier.classifyChannels();
+
+        GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
+    }
+    catch (e) {
+        GenericLogger.addLog("Main", "Script stopped because of an exception!", LogSeverity.Error);
+    }
+    finally {
+        loggerDriveService.finalize();
+    }
+}
+
+function catalogReaderEntry() {
+    GenericLogger.addLog("Main", "Script started => catalogReaderEntry", LogSeverity.Info);
+
+    try {
+        AppInitializer.initialize();
+
+        const summary = new CatalogService(driveService, configBase.catalogSettings)
+            .getSummaries();
+        new CatalogMailService()
+            .sendSummary(summary);
 
         GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
     }

@@ -1,4 +1,5 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { SummaryIcons } from "../Misc/SummaryIcons";
 import { GenericLogger } from "./GenericLogger";
 
 export abstract class MailServiceBase<T> implements ILogable {
@@ -8,19 +9,30 @@ export abstract class MailServiceBase<T> implements ILogable {
 
     public abstract sendSummary(summary: T) : void;
 
-    protected send(htmlTemplate: GoogleAppsScript.HTML.HtmlTemplate, subject: string) : void {
-        const htmlOutput = htmlTemplate.evaluate().getContent();
+    protected send(summary: T, templateName: string, subject: string) : void {
+        try {
+            const htmlTemplate = this._getHtmlTemplate(templateName, summary);
+            const htmlOutput = htmlTemplate.evaluate().getContent();
 
-        MailApp.sendEmail({
-            to: Session.getActiveUser().getEmail(),
-            subject: subject,
-            htmlBody: htmlOutput
-        });
+            MailApp.sendEmail({
+                to: Session.getActiveUser().getEmail(),
+                subject: subject,
+                htmlBody: htmlOutput
+            });
 
-        this.log(LogSeverity.Info, `Summary email sent. - Subject: ${subject}`);
+            this.log(LogSeverity.Info, `Summary email sent. - Subject: ${subject}`);
+        }
+        catch (e: any) {
+            this.log(LogSeverity.Error, e.message);
+            throw e;
+        }
     }
 
-    protected getHtmlTemplate(templateName: string) : GoogleAppsScript.HTML.HtmlTemplate {
-        return HtmlService.createTemplateFromFile(`Templates/${templateName}`);
+    private _getHtmlTemplate(templateName: string, summary: T) : GoogleAppsScript.HTML.HtmlTemplate {
+        const template = HtmlService.createTemplateFromFile(`Templates/${templateName}`);
+        template.summary = summary;
+        template.icons = SummaryIcons;
+
+        return template;
     }
 }
