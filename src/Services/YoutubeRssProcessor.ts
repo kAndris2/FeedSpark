@@ -208,8 +208,11 @@ export class YoutubeRssProcessor implements ILogable {
 
         for (const video of allVideos) {
             const stat = statsMap.get(video.id);
-            
-            if (!stat) continue;
+
+            if (!stat || !stat.viewCount) {
+                video.rating = 0;
+                continue;
+            }
 
             video.rating = this._computeStarRating(stat);
         }
