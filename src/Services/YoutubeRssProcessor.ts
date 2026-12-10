@@ -2,7 +2,6 @@ import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IRssFeedParser } from "../Interfaces/IRssFeedParser";
 import { IYoutubeTopic } from "../Interfaces/IYoutubeSettings";
 import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
-import { DateHelper } from "../Misc/DateHelper";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { RssNamespaceProvider } from "../Misc/RssNamespaceProvider";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
@@ -39,11 +38,10 @@ export class YoutubeRssProcessor implements ILogable {
     }
 
     public getSummaries() : YoutubeSummary[] {
-        const dateFormat = "yyyy.MM.dd";
         const periodEnd = new Date();
         const periodStart = new Date(periodEnd.getTime() - this._config.daysToCheck * 24 * 60 * 60 * 1000);
 
-        this.log(LogSeverity.Info, `Summary collection initiated for the specified interval: From: ${DateHelper.getFormattedDateStr(periodStart, dateFormat)} | To: ${DateHelper.getFormattedDateStr(periodEnd, dateFormat)}`);
+        this.log(LogSeverity.Info, `Summary collection initiated for the specified interval: From: ${ConverterService.getFormattedDateStr(periodStart)} | To: ${ConverterService.getFormattedDateStr(periodEnd)}`);
 
         const driveService = new YoutubeDriveService();
         const db = driveService.getClassifiedChannelDataBase();
@@ -71,12 +69,13 @@ export class YoutubeRssProcessor implements ILogable {
         
         const feedUrls = channelIds.map(channelId => this._config.feedUrlTemplate.replace(HelperConstants.toBeReplaced, channelId));
         const rootEls = this._rssFeedParser.getAllRootElementsParallel(feedUrls);
+        const periodDateFormat = "MM.dd";
         const summary = new YoutubeSummary({
             channels: rootEls
                 .map(r => this._createChannelData(r, periodStart, topic))
                 .filter(c => c !== null),
-            periodEndStr: ConverterService.getFormattedDateStr(periodEnd),
-            periodStartStr: ConverterService.getFormattedDateStr(periodStart),
+            periodEndStr: ConverterService.getFormattedDateStr(periodEnd, periodDateFormat),
+            periodStartStr: ConverterService.getFormattedDateStr(periodStart, periodDateFormat),
             topic: topic.name
         });
 
