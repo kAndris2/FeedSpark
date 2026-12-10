@@ -23,8 +23,8 @@ export class ConverterService {
             .trim();
     }
 
-    public static getFormattedDateStr(date: Date) : string {
-        return Utilities.formatDate(date, Session.getScriptTimeZone(), "yyyy.MM.dd");
+    public static getFormattedDateStr(date: Date, format: string = "yyyy.MM.dd") : string {
+        return Utilities.formatDate(date, Session.getScriptTimeZone(), format);
     }
 
     public static tryParseJson<T>(text: string, outResult: { value?: T }): boolean {

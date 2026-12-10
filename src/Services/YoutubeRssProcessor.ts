@@ -172,7 +172,8 @@ export class YoutubeRssProcessor implements ILogable {
             thumbnailUrl: mediaEl.getValueFromChildEl("media:thumbnail", "url") ?? "",
             views: this._formatViewsNumber(views),
             publishedDateStr: ConverterService.getFormattedDateStr(
-                this._rssFeedParser.getDateFromElement(entryEl)
+                this._rssFeedParser.getDateFromElement(entryEl),
+                "MM.dd"
             )
         };
     }
