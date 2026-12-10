@@ -48,8 +48,8 @@ export class YoutubeRssProcessor implements ILogable {
         const summaries = this._config.topicSettings.topics
             .map(topic => this._createSummary(db, topic, periodStart, periodEnd))
             .filter(summary => summary.channels.length >= 1);
-        const channelCount = summaries.reduce((sum, summary) => sum + summary.countChannels(), 0);
-        const videoCount = summaries.reduce((sum, summary) => sum + summary.countVideos(), 0);
+        const channelCount = summaries.reduce((sum, summary) => sum + summary.channels.length, 0);
+        const videoCount = summaries.reduce((sum, summary) => sum + summary.count(), 0);
         
         summaries.forEach(s => s.logRandomChannelImageDataUrl());
         this._setRatingOnSummaryVideos(summaries);
@@ -79,7 +79,7 @@ export class YoutubeRssProcessor implements ILogable {
             topic: topic.name
         });
 
-        this.log(LogSeverity.Info, `Summary creation finished for topic '${topic.name}'. - Channels: ${summary.countChannels()} | Videos: ${summary.countVideos()}`);
+        this.log(LogSeverity.Info, `Summary creation finished for topic '${topic.name}'. - Channels: ${summary.channels.length} | Videos: ${summary.count()}`);
         return summary;
     }
 

@@ -1,18 +1,20 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ISummary } from "../Interfaces/ISummary";
 import { IYoutubeChannelData, IYoutubeSummary } from "../Interfaces/IYoutubeSummary";
 import { GenericLogger } from "../Services/GenericLogger";
 
-export class YoutubeSummary implements IYoutubeSummary, ILogable {
+export class YoutubeSummary implements ISummary, IYoutubeSummary, ILogable {
     channels!: IYoutubeChannelData[];
     periodStartStr!: string;
     periodEndStr!: string;
     topic!: string;
-    totalVideosCount!: number;
     
     constructor(summary: IYoutubeSummary) {
         Object.assign(this, summary);
+    }
 
-        this.totalVideosCount = this.countVideos();
+    count(): number {
+        return this.channels.reduce((sum, channel) => sum + channel.videos.length, 0);
     }
 
     log(severity: LogSeverity, message: string): void {
@@ -27,13 +29,5 @@ export class YoutubeSummary implements IYoutubeSummary, ILogable {
         const randomVideo = randomChannel.videos[randomVideoIndex];
 
         this.log(LogSeverity.Debug, `Avatar url: ${randomChannel.avatarUrl} | Banner url: ${randomChannel.bannerUrl} | Thumbnail url: ${randomVideo.thumbnailUrl}`);
-    }
-
-    public countChannels() : number {
-        return this.channels.length;
-    }
-
-    public countVideos() : number {
-        return this.channels.reduce((sum, channel) => sum + channel.videos.length, 0);
     }
 }
