@@ -8,6 +8,8 @@ import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";
 import { YoutubeAiService } from "./Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./Services/YoutubeChannelClassifier";
+import { YoutubeInactiveChannelCollector } from "./Services/YoutubeInactiveChannelCollector";
+import { YoutubeInactiveChannelCollectorMailService } from "./Services/YoutubeInactiveChannelCollectorMailService";
 import { YoutubeMailService } from "./Services/YoutubeMailService";
 import { YoutubeRssProcessor } from "./Services/YoutubeRssProcessor";
 
@@ -74,7 +76,12 @@ function youtubeCollectInactiveChannelsEntry() {
     try {
         AppInitializer.initialize();
 
+        const config = configBase.youtubeChannelInactivityCheckerSettings;
+        const summary = new YoutubeInactiveChannelCollector(config)
+            .getInactiveChannels();
         
+        new YoutubeInactiveChannelCollectorMailService()
+            .sendSummary(summary);
 
         GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
     }
