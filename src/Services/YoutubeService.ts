@@ -78,8 +78,12 @@ export class YoutubeService implements ILogable {
         return channels;
     }
 
+    public getChannelUrl(channelId: string) : string {
+        return this._channelUrlTemplate.replace(HelperConstants.toBeReplaced, channelId);
+    }
+
     public fetchYoutubeChannelImageData(channelId: string) : IYoutubeChannelImageData {
-        const url = this._channelUrlTemplate.replace(HelperConstants.toBeReplaced, channelId);
+        const url = this.getChannelUrl(channelId);
         const response = UrlFetchApp.fetch(url, {
             muteHttpExceptions: true,
             headers: { "User-Agent": "Mozilla/5.0" }

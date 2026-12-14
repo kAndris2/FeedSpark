@@ -1,7 +1,7 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
-import { IYoutubeInactiveChannelImageData } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeInactiveChannelData } from "../Interfaces/IYoutubeSummary";
 import { YoutubeInactiveChannelSummary } from "../Models/YoutubeInactiveChannelSummary";
 import { GenericLogger } from "./GenericLogger";
 import { YoutubeService } from "./YoutubeService";
@@ -18,19 +18,20 @@ export class YoutubeInactiveChannelCollector implements ILogable {
     }
 
     public getInactiveChannels() : YoutubeInactiveChannelSummary {
-        const subscribedChannels = new YoutubeService().getSubscribedChannels();
+        const youtubeService = new YoutubeService();
+        const subscribedChannels = youtubeService.getSubscribedChannels();
         const inactiveChannels = this._collectInactiveChannels(subscribedChannels);
 
         this.log(LogSeverity.Info, `Found ${inactiveChannels.length} inactive channels.`);
 
-        const youtubeService = new YoutubeService();
         const channelImgData = inactiveChannels.map(c => youtubeService.fetchYoutubeChannelImageData(c.id));
         const invalidChannelImgData = channelImgData.map(c => {
             return {
-                channelName: inactiveChannels.find(i => i.id === c.channelId)?.name,
+                name: inactiveChannels.find(i => i.id === c.channelId)?.name,
+                url: youtubeService.getChannelUrl(c.channelId),
                 avatarUrl: c.avatarUrl,
                 bannerUrl: c.bannerUrl
-            } as IYoutubeInactiveChannelImageData
+            } as IYoutubeInactiveChannelData
         });
 
         return new YoutubeInactiveChannelSummary(invalidChannelImgData);

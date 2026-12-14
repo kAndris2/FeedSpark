@@ -1,10 +1,10 @@
 import { ISummary } from "../Interfaces/ISummary";
-import { IYoutubeInactiveChannelImageData } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeInactiveChannelData } from "../Interfaces/IYoutubeSummary";
 
 export class YoutubeInactiveChannelSummary implements ISummary {
-    channels!: IYoutubeInactiveChannelImageData[];
+    channels!: IYoutubeInactiveChannelData[];
 
-    constructor(channels: IYoutubeInactiveChannelImageData[]) {
+    constructor(channels: IYoutubeInactiveChannelData[]) {
         Object.assign(this, channels);
     }
 
