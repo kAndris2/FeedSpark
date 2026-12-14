@@ -5,7 +5,7 @@ export class YoutubeInactiveChannelSummary implements ISummary {
     channels!: IYoutubeInactiveChannelData[];
 
     constructor(channels: IYoutubeInactiveChannelData[]) {
-        Object.assign(this, channels);
+        this.channels = channels;
     }
 
     count(): number {
