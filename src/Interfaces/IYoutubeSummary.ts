@@ -1,3 +1,5 @@
+import { YoutubeVideoData } from "../Models/YoutubeVideoData";
+
 export interface IYoutubeSummary {
     channels: IYoutubeChannelData[];
     periodStartStr: string;
@@ -11,7 +13,7 @@ export interface IYoutubeVideoData {
     description: string;
     url: string;
     thumbnailUrl: string;
-    views: string;
+    views: number;
     publishedDateStr: string;
     rating?: number;
 }
@@ -21,7 +23,7 @@ export interface IYoutubeChannelData {
     url: string;
     avatarUrl: string;
     bannerUrl: string;
-    videos: IYoutubeVideoData[];
+    videos: YoutubeVideoData[];
 }
 
 export interface IYoutubeChannelImageData {

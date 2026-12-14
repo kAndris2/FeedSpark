@@ -1,7 +1,7 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IRssFeedParser } from "../Interfaces/IRssFeedParser";
 import { IYoutubeTopic } from "../Interfaces/IYoutubeSettings";
-import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { RssNamespaceProvider } from "../Misc/RssNamespaceProvider";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
@@ -9,6 +9,7 @@ import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeCha
 import { XmlElement } from "../Models/XmlElement";
 import { YoutubeSettings } from "../Models/YoutubeSettings";
 import { YoutubeSummary } from "../Models/YoutubeSummary";
+import { YoutubeVideoData } from "../Models/YoutubeVideoData";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
 import { PropertyService, PropertyType } from "./PropertyService";
@@ -98,6 +99,7 @@ export class YoutubeRssProcessor implements ILogable {
             avatarUrl: channelImgs.avatarUrl,
             bannerUrl: channelImgs.bannerUrl,
             videos: entries.map(e => this._createVideoData(e))
+                .filter(v => v.views != 0)
         };
     }
 
@@ -154,7 +156,7 @@ export class YoutubeRssProcessor implements ILogable {
         return entries;
     }
 
-    private _createVideoData(entryEl: XmlElement) : IYoutubeVideoData {
+    private _createVideoData(entryEl: XmlElement) : YoutubeVideoData {
         const mediaEl = entryEl.getChild("media:group");
         const description = mediaEl.getTextFromChildEl("media:description") ?? "";
         const views = parseInt(
@@ -163,18 +165,18 @@ export class YoutubeRssProcessor implements ILogable {
                 .getValueFromChildEl("media:statistics", "views") ?? "0"
         );
 
-        return {
+        return new YoutubeVideoData({
             id: entryEl.getChild("yt:videoId").getText(),
             title: this._rssFeedParser.getTitleFromElement(entryEl),
             description: this._shortenText(description, this._videoDescriptionMaxLength),
             url: this._rssFeedParser.getLinkFromElement(entryEl),
             thumbnailUrl: mediaEl.getValueFromChildEl("media:thumbnail", "url") ?? "",
-            views: this._formatViewsNumber(views),
+            views: views,
             publishedDateStr: ConverterService.getFormattedDateStr(
                 this._rssFeedParser.getDateFromElement(entryEl),
                 "MM.dd"
             )
-        };
+        });
     }
 
     private _fetchYoutubeChannelImageData(channelId: string) : IYoutubeChannelImageData {
@@ -223,23 +225,6 @@ export class YoutubeRssProcessor implements ILogable {
             return text;
 
         return text.substring(0, maxLength - 3) + "...";
-    }
-
-    private _formatViewsNumber(value: number): string {
-        const units: [number, string][] = [
-            [1_000_000_000, "B"],
-            [1_000_000, "M"],
-            [1000, "K"]
-        ];
-
-        for (const [limit, suffix] of units) {
-            if (value >= limit) {
-                const n = value / limit;
-                return (n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)) + suffix;
-            }
-        }
-
-        return value.toString();
     }
 
     private _computeStarRating(videoStatistics: IYoutubeVideoStatistics): number {
