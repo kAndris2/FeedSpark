@@ -1,11 +1,18 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
+import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 import { IYoutubeInactiveChannelImageData } from "../Interfaces/IYoutubeSummary";
 import { YoutubeInactiveChannelSummary } from "../Models/YoutubeInactiveChannelSummary";
 import { GenericLogger } from "./GenericLogger";
 import { YoutubeService } from "./YoutubeService";
 
 export class YoutubeInactiveChannelCollector implements ILogable {
+    private readonly _config: IYoutubeChannelInactivityCheckerSettings;
+
+    constructor(config: IYoutubeChannelInactivityCheckerSettings) {
+        this._config = config;
+    }
+
     log(severity: LogSeverity, message: string): void {
         GenericLogger.addLog(this.constructor.name, message, severity);
     }
@@ -32,7 +39,7 @@ export class YoutubeInactiveChannelCollector implements ILogable {
     private _collectInactiveChannels(subscribedChannels: IYoutubeChannel[]) : IYoutubeChannel[] {
         const inactiveChannels: IYoutubeChannel[] = [];
         const dateCriteria = new Date();
-        dateCriteria.setFullYear(dateCriteria.getFullYear() - 5);
+        dateCriteria.setFullYear(dateCriteria.getFullYear() - this._config.yearsToCheck);
 
         for (const channel of subscribedChannels) {
             const channelPlaylist = YouTube?.Channels.list("contentDetails", {
