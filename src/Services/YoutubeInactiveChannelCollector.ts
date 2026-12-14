@@ -38,7 +38,7 @@ export class YoutubeInactiveChannelCollector implements ILogable {
     }
 
     private _collectInactiveChannels(subscribedChannels: IYoutubeChannel[]) : IYoutubeChannel[] {
-        this.log(LogSeverity.Info, "Collecting inactive channels...");
+        this.log(LogSeverity.Info, `Collecting inactive channels from the last ${this._config.yearsToCheck} year(s)...`);
 
         const inactiveChannels: IYoutubeChannel[] = [];
         const dateCriteria = new Date();
