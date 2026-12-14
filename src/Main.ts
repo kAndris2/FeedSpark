@@ -8,6 +8,8 @@ import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";
 import { YoutubeAiService } from "./Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./Services/YoutubeChannelClassifier";
+import { YoutubeInactiveChannelCollector } from "./Services/YoutubeInactiveChannelCollector";
+import { YoutubeInactiveChannelCollectorMailService } from "./Services/YoutubeInactiveChannelCollectorMailService";
 import { YoutubeMailService } from "./Services/YoutubeMailService";
 import { YoutubeRssProcessor } from "./Services/YoutubeRssProcessor";
 
@@ -57,6 +59,31 @@ function youtubeTopicSelectorEntry() {
         const channelClassifier = new YoutubeChannelClassifier(config, aiService);
 
         channelClassifier.classifyChannels();
+
+        GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
+    }
+    catch (e) {
+        GenericLogger.addLog("Main", "Script stopped because of an exception!", LogSeverity.Error);
+    }
+    finally {
+        loggerDriveService.finalize();
+    }
+}
+
+function youtubeCollectInactiveChannelsEntry() {
+    GenericLogger.addLog("Main", "Script started => youtubeCollectInactiveChannelsEntry", LogSeverity.Info);
+
+    try {
+        AppInitializer.initialize();
+
+        const config = configBase.youtubeChannelInactivityCheckerSettings;
+        const summary = new YoutubeInactiveChannelCollector(config)
+            .getInactiveChannels();
+
+        if (summary) {        
+            new YoutubeInactiveChannelCollectorMailService()
+                .sendSummary(summary);
+        }
 
         GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
     }

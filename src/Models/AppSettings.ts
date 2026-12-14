@@ -8,11 +8,14 @@ import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
 import { LoggerSettings } from "./LoggerSettings";
 import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
 import { CatalogSettings } from "./CatalogSettings";
+import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
+import { YoutubeChannelInactivityCheckerSettings } from "./YoutubeChannelInactivityCheckerSettings";
 
 export class AppSettings implements IAppSettings, ISelfConstructible<IAppSettings> {
     loggerSettings!: ILoggerSettings;
     aiStudioSettings!: IAiStudioSettings;
     youtubeSettings!: IYoutubeSettings;
+    youtubeChannelInactivityCheckerSettings!: IYoutubeChannelInactivityCheckerSettings;
     catalogSettings!: ICatalogSettings;
 
     constructor(settings?: IAppSettings) {
@@ -21,6 +24,7 @@ export class AppSettings implements IAppSettings, ISelfConstructible<IAppSetting
         this.loggerSettings = new LoggerSettings(settings.loggerSettings);
         this.aiStudioSettings = new AiStudioSettings(settings.aiStudioSettings);
         this.youtubeSettings = new YoutubeSettings(settings.youtubeSettings);
+        this.youtubeChannelInactivityCheckerSettings = new YoutubeChannelInactivityCheckerSettings(settings.youtubeChannelInactivityCheckerSettings);
         this.catalogSettings = new CatalogSettings(settings.catalogSettings);
     }
 
@@ -29,6 +33,7 @@ export class AppSettings implements IAppSettings, ISelfConstructible<IAppSetting
             loggerSettings: new LoggerSettings().createDefault(),
             aiStudioSettings: new AiStudioSettings().createDefault(),
             youtubeSettings: new YoutubeSettings().createDefault(),
+            youtubeChannelInactivityCheckerSettings: new YoutubeChannelInactivityCheckerSettings().createDefault(),
             catalogSettings: new CatalogSettings().createDefault()
         };
     }
