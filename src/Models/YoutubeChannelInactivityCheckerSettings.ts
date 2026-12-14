@@ -2,6 +2,7 @@ import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 
 export class YoutubeChannelInactivityCheckerSettings implements IYoutubeChannelInactivityCheckerSettings, ISelfConstructible<IYoutubeChannelInactivityCheckerSettings> {
+    triggerMonthIndex!: number;
     yearsToCheck!: number;
 
     constructor(settings?: IYoutubeChannelInactivityCheckerSettings) {
@@ -12,6 +13,7 @@ export class YoutubeChannelInactivityCheckerSettings implements IYoutubeChannelI
 
     createDefault() {
         return {
+            triggerMonthIndex: 1,
             yearsToCheck: 5
         };
     }

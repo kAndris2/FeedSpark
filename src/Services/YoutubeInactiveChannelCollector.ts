@@ -17,7 +17,12 @@ export class YoutubeInactiveChannelCollector implements ILogable {
         GenericLogger.addLog(this.constructor.name, message, severity);
     }
 
-    public getInactiveChannels() : YoutubeInactiveChannelSummary {
+    public getInactiveChannels() : YoutubeInactiveChannelSummary | null {
+        if (!this._isExecutionMonth()) {
+            this.log(LogSeverity.Info, "Skipping execution because the current month does not match the configured execution month.");
+            return null;
+        }
+
         const youtubeService = new YoutubeService();
         const subscribedChannels = youtubeService.getSubscribedChannels();
         const inactiveChannels = this._collectInactiveChannels(subscribedChannels);
@@ -35,6 +40,10 @@ export class YoutubeInactiveChannelCollector implements ILogable {
         });
 
         return new YoutubeInactiveChannelSummary(invalidChannelImgData);
+    }
+
+    private _isExecutionMonth(): boolean {
+        return new Date().getMonth() === this._config.triggerMonthIndex;
     }
 
     private _collectInactiveChannels(subscribedChannels: IYoutubeChannel[]) : IYoutubeChannel[] {

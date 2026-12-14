@@ -79,9 +79,11 @@ function youtubeCollectInactiveChannelsEntry() {
         const config = configBase.youtubeChannelInactivityCheckerSettings;
         const summary = new YoutubeInactiveChannelCollector(config)
             .getInactiveChannels();
-        
-        new YoutubeInactiveChannelCollectorMailService()
-            .sendSummary(summary);
+
+        if (summary) {        
+            new YoutubeInactiveChannelCollectorMailService()
+                .sendSummary(summary);
+        }
 
         GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
     }
