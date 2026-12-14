@@ -2,7 +2,7 @@ import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
 import { IYoutubeSettings, IYoutubeTopicSettings } from "../Interfaces/IYoutubeSettings";
 
 export class YoutubeSettings implements IYoutubeSettings, ISelfConstructible<IYoutubeSettings> {
-   rssVersion!: string;
+    rssVersion!: string;
     daysToCheck!: number;
     topicSettings!: IYoutubeTopicSettings;
     
