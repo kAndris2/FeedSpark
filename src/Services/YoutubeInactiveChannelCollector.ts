@@ -1,17 +1,24 @@
+import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
+import { GenericLogger } from "./GenericLogger";
 import { YoutubeService } from "./YoutubeService";
 
-export class YoutubeInactiveChannelCollector {
+export class YoutubeInactiveChannelCollector implements ILogable {
+    log(severity: LogSeverity, message: string): void {
+        GenericLogger.addLog(this.constructor.name, message, severity);
+    }
+
     public getInactiveChannels() : any {
         const subscribedChannels = new YoutubeService().getSubscribedChannels();
         const inactiveChannels = this._collectInactiveChannels(subscribedChannels);
+
+        this.log(LogSeverity.Info, `Found ${inactiveChannels.length} inactive channels.`);
     }
 
     private _collectInactiveChannels(subscribedChannels: IYoutubeChannel[]) : IYoutubeChannel[] {
-        const twoYearsAgo = new Date();
-        twoYearsAgo.setFullYear(twoYearsAgo.getFullYear() - 2);
-
         const inactiveChannels: IYoutubeChannel[] = [];
+        const dateCriteria = new Date();
+        dateCriteria.setFullYear(dateCriteria.getFullYear() - 5);
 
         for (const channel of subscribedChannels) {
             const channelPlaylist = YouTube?.Channels.list("contentDetails", {
@@ -36,7 +43,7 @@ export class YoutubeInactiveChannelCollector {
 
             const lastUpload = new Date(uploads.items[0].snippet?.publishedAt ?? "");
 
-            if (lastUpload < twoYearsAgo) {
+            if (lastUpload < dateCriteria) {
                 inactiveChannels.push(channel);
             }
         }

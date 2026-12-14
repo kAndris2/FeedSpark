@@ -64,6 +64,8 @@ export class YoutubeService implements ILogable {
             pageToken = response.nextPageToken ?? null;
         } while (pageToken);
 
+        this.log(LogSeverity.Info, `Found ${channels.length} subscribed channels.`);
+
         return channels;
     }
 }

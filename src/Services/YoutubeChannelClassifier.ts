@@ -27,8 +27,6 @@ export class YoutubeChannelClassifier implements ILogable {
         this.log(LogSeverity.Info, `Channel classification started.`);
 
         const subscribedChannels = new YoutubeService().getSubscribedChannels();
-        this.log(LogSeverity.Info, `Found ${subscribedChannels.length} subscribed channels.`);
-
         const classifiedChannelDatabase = this._driveService.getClassifiedChannelDataBase();
         const requiredTopics = this._settings.topics.map(t => t.name);
         this.log(LogSeverity.Info, `Found ${requiredTopics.length} required topics. - ${requiredTopics.join(', ')}`);
