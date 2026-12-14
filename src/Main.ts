@@ -68,6 +68,24 @@ function youtubeTopicSelectorEntry() {
     }
 }
 
+function youtubeCollectInactiveChannelsEntry() {
+    GenericLogger.addLog("Main", "Script started => youtubeCollectInactiveChannelsEntry", LogSeverity.Info);
+
+    try {
+        AppInitializer.initialize();
+
+        
+
+        GenericLogger.addLog("Main", "Script finished successfully!", LogSeverity.Info);
+    }
+    catch (e) {
+        GenericLogger.addLog("Main", "Script stopped because of an exception!", LogSeverity.Error);
+    }
+    finally {
+        loggerDriveService.finalize();
+    }
+}
+
 function catalogReaderEntry() {
     GenericLogger.addLog("Main", "Script started => catalogReaderEntry", LogSeverity.Info);
 
