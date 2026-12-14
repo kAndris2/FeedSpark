@@ -1,11 +1,20 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
-import { IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeChannelImageData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { GeneralService } from "../Misc/GeneralService";
 import { HelperConstants } from "../Misc/HelperConstants";
+import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
+import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
+import { PropertyService, PropertyType } from "./PropertyService";
 
 export class YoutubeService implements ILogable {
+    private readonly _channelUrlTemplate!: string;
+
+    constructor() {
+        this._channelUrlTemplate = PropertyService.getProperty(ScriptPropertiesKeyVault.youtubeChannelUrlTemplate, "string", PropertyType.Script);
+    }
+
     log(severity: LogSeverity, message: string): void {
         GenericLogger.addLog(this.constructor.name, message, severity);
     }
@@ -67,5 +76,24 @@ export class YoutubeService implements ILogable {
         this.log(LogSeverity.Info, `Found ${channels.length} subscribed channels.`);
 
         return channels;
+    }
+
+    public fetchYoutubeChannelImageData(channelId: string) : IYoutubeChannelImageData {
+        const url = this._channelUrlTemplate.replace(HelperConstants.toBeReplaced, channelId);
+        const response = UrlFetchApp.fetch(url, {
+            muteHttpExceptions: true,
+            headers: { "User-Agent": "Mozilla/5.0" }
+        });
+
+        const rawHtml = response.getContentText();
+        const html = ConverterService.decodeEscaped(rawHtml);
+        const avatarMatch = html.match(/"avatar":\{"thumbnails":\[\{"url":"(.*?)"/);
+        const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"([^"]+)"/);
+
+        return {
+            channelId: channelId,
+            avatarUrl: avatarMatch ? ConverterService.fixUrl(avatarMatch[1]) : "",
+            bannerUrl: bannerMatch ? ConverterService.fixUrl(bannerMatch[1]) : ""
+        } satisfies IYoutubeChannelImageData;
     }
 }

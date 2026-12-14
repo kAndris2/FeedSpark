@@ -1,7 +1,7 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IRssFeedParser } from "../Interfaces/IRssFeedParser";
 import { IYoutubeTopic } from "../Interfaces/IYoutubeSettings";
-import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeChannelData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { RssNamespaceProvider } from "../Misc/RssNamespaceProvider";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
@@ -19,19 +19,23 @@ import { YoutubeDriveService } from "./YoutubeDriveService";
 import { YoutubeService } from "./YoutubeService";
 
 export class YoutubeRssProcessor implements ILogable {
+    private readonly _youtubeService: YoutubeService;
     private readonly _aiService: YoutubeAiService;
     private readonly _rssFeedParser: IRssFeedParser;
     private readonly _config: YoutubeSettings;
     private readonly _videoDescriptionMaxLength: number;
+    private readonly _feedUrlTemplate: string;
 
     constructor(config: YoutubeSettings, aiService: YoutubeAiService) {
         this._aiService = aiService;
+        this._youtubeService = new YoutubeService();
         this._rssFeedParser = new RssFeedParserFactory().create(config.rssVersion, [
             RssNamespaceProvider.find("Media-RSS"),
             RssNamespaceProvider.find("YouTube")
         ]);
         this._config = config;
         this._videoDescriptionMaxLength = PropertyService.getProperty(ScriptPropertiesKeyVault.youtubeVideoDescriptionMaxLength, 'number', PropertyType.Script);
+        this._feedUrlTemplate = PropertyService.getProperty(ScriptPropertiesKeyVault.youtubeFeedUrlTemplate, "string", PropertyType.Script);
     }
 
     log(severity: LogSeverity, message: string): void {
@@ -68,7 +72,7 @@ export class YoutubeRssProcessor implements ILogable {
 
         this.log(LogSeverity.Info, `Found ${channelIds.length} relevant channels.`);
         
-        const feedUrls = channelIds.map(channelId => this._config.feedUrlTemplate.replace(HelperConstants.toBeReplaced, channelId));
+        const feedUrls = channelIds.map(channelId => this._feedUrlTemplate.replace(HelperConstants.toBeReplaced, channelId));
         const rootEls = this._rssFeedParser.getAllRootElementsParallel(feedUrls);
         const periodDateFormat = "MM.dd";
         const summary = new YoutubeSummary({
@@ -91,7 +95,7 @@ export class YoutubeRssProcessor implements ILogable {
 
         if (entries.length == 0) return null;
 
-        const channelImgs = this._fetchYoutubeChannelImageData(channelId);
+        const channelImgs = this._youtubeService.fetchYoutubeChannelImageData(channelId);
 
         return {
             name: authorEl.getTextFromChildEl("name") ?? "",
@@ -179,25 +183,6 @@ export class YoutubeRssProcessor implements ILogable {
         });
     }
 
-    private _fetchYoutubeChannelImageData(channelId: string) : IYoutubeChannelImageData {
-        const url = this._config.channelUrlTemplate.replace(HelperConstants.toBeReplaced, channelId);
-        const response = UrlFetchApp.fetch(url, {
-            muteHttpExceptions: true,
-            headers: { "User-Agent": "Mozilla/5.0" }
-        });
-
-        const rawHtml = response.getContentText();
-        const html = ConverterService.decodeEscaped(rawHtml);
-        const avatarMatch = html.match(/"avatar":\{"thumbnails":\[\{"url":"(.*?)"/);
-        const bannerMatch = html.match(/"imageBannerViewModel":\{"image":\{"sources":\[\{"url":"([^"]+)"/);
-
-        return {
-            channelId: channelId,
-            avatarUrl: avatarMatch ? ConverterService.fixUrl(avatarMatch[1]) : "",
-            bannerUrl: bannerMatch ? ConverterService.fixUrl(bannerMatch[1]) : ""
-        } satisfies IYoutubeChannelImageData;
-    }
-
     private _setRatingOnSummaryVideos(summaries: YoutubeSummary[]) : void {
         const allVideos = summaries
             .map(s => s.channels.map(c => c.videos))
@@ -205,7 +190,7 @@ export class YoutubeRssProcessor implements ILogable {
             .reduce((acc, vids) => acc.concat(vids), []);
 
         const videoIds = allVideos.map(v => v.id);
-        const videoStats = new YoutubeService().getVideoStats(videoIds);
+        const videoStats = this._youtubeService.getVideoStats(videoIds);
         const statsMap = new Map(videoStats.map(stat => [stat.videoId, stat]));
 
         for (const video of allVideos) {
