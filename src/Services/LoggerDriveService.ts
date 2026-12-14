@@ -1,6 +1,6 @@
 import { LogSeverity } from "../Interfaces/ILogable";
 import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
-import { DateHelper } from "../Misc/DateHelper";
+import { ConverterService } from "./ConverterService";
 import { DriveServiceBase } from "./DriveServiceBase";
 import { GenericLogger } from "./GenericLogger";
 
@@ -28,7 +28,7 @@ export class LoggerDriveService extends DriveServiceBase {
     }
 
     private _save() : void {
-        const dateStr = DateHelper.getFormattedDateStr(new Date(), "yyyy.MM.dd");
+        const dateStr = ConverterService.getFormattedDateStr(new Date());
         const fileName = this.createFileName(dateStr, "txt");
         let logFile = this.getLatestFile(fileName);
 

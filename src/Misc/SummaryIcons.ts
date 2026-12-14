@@ -8,4 +8,6 @@ export class SummaryIcons {
     static readonly season: string = "⚡";
     static readonly warning: string = "⚠";
     static readonly rate: string = "⭐";
+    static readonly date: string = "📅";
+    static readonly views: string = "👁️";
 }

@@ -1,8 +1,7 @@
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
 import { IRssFeedParser } from "../Interfaces/IRssFeedParser";
 import { IYoutubeTopic } from "../Interfaces/IYoutubeSettings";
-import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
-import { DateHelper } from "../Misc/DateHelper";
+import { IYoutubeChannelData, IYoutubeChannelImageData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { RssNamespaceProvider } from "../Misc/RssNamespaceProvider";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
@@ -10,6 +9,7 @@ import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeCha
 import { XmlElement } from "../Models/XmlElement";
 import { YoutubeSettings } from "../Models/YoutubeSettings";
 import { YoutubeSummary } from "../Models/YoutubeSummary";
+import { YoutubeVideoData } from "../Models/YoutubeVideoData";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
 import { PropertyService, PropertyType } from "./PropertyService";
@@ -39,19 +39,18 @@ export class YoutubeRssProcessor implements ILogable {
     }
 
     public getSummaries() : YoutubeSummary[] {
-        const dateFormat = "yyyy.MM.dd";
         const periodEnd = new Date();
         const periodStart = new Date(periodEnd.getTime() - this._config.daysToCheck * 24 * 60 * 60 * 1000);
 
-        this.log(LogSeverity.Info, `Summary collection initiated for the specified interval: From: ${DateHelper.getFormattedDateStr(periodStart, dateFormat)} | To: ${DateHelper.getFormattedDateStr(periodEnd, dateFormat)}`);
+        this.log(LogSeverity.Info, `Summary collection initiated for the specified interval: From: ${ConverterService.getFormattedDateStr(periodStart)} | To: ${ConverterService.getFormattedDateStr(periodEnd)}`);
 
         const driveService = new YoutubeDriveService();
         const db = driveService.getClassifiedChannelDataBase();
         const summaries = this._config.topicSettings.topics
             .map(topic => this._createSummary(db, topic, periodStart, periodEnd))
             .filter(summary => summary.channels.length >= 1);
-        const channelCount = summaries.reduce((sum, summary) => sum + summary.countChannels(), 0);
-        const videoCount = summaries.reduce((sum, summary) => sum + summary.countVideos(), 0);
+        const channelCount = summaries.reduce((sum, summary) => sum + summary.channels.length, 0);
+        const videoCount = summaries.reduce((sum, summary) => sum + summary.count(), 0);
         
         summaries.forEach(s => s.logRandomChannelImageDataUrl());
         this._setRatingOnSummaryVideos(summaries);
@@ -71,16 +70,17 @@ export class YoutubeRssProcessor implements ILogable {
         
         const feedUrls = channelIds.map(channelId => this._config.feedUrlTemplate.replace(HelperConstants.toBeReplaced, channelId));
         const rootEls = this._rssFeedParser.getAllRootElementsParallel(feedUrls);
+        const periodDateFormat = "MM.dd";
         const summary = new YoutubeSummary({
             channels: rootEls
                 .map(r => this._createChannelData(r, periodStart, topic))
                 .filter(c => c !== null),
-            periodEndStr: ConverterService.getFormattedDateStr(periodEnd),
-            periodStartStr: ConverterService.getFormattedDateStr(periodStart),
+            periodEndStr: ConverterService.getFormattedDateStr(periodEnd, periodDateFormat),
+            periodStartStr: ConverterService.getFormattedDateStr(periodStart, periodDateFormat),
             topic: topic.name
         });
 
-        this.log(LogSeverity.Info, `Summary creation finished for topic '${topic.name}'. - Channels: ${summary.countChannels()} | Videos: ${summary.countVideos()}`);
+        this.log(LogSeverity.Info, `Summary creation finished for topic '${topic.name}'. - Channels: ${summary.channels.length} | Videos: ${summary.count()}`);
         return summary;
     }
 
@@ -99,6 +99,7 @@ export class YoutubeRssProcessor implements ILogable {
             avatarUrl: channelImgs.avatarUrl,
             bannerUrl: channelImgs.bannerUrl,
             videos: entries.map(e => this._createVideoData(e))
+                .filter(v => v.views != 0)
         };
     }
 
@@ -155,7 +156,7 @@ export class YoutubeRssProcessor implements ILogable {
         return entries;
     }
 
-    private _createVideoData(entryEl: XmlElement) : IYoutubeVideoData {
+    private _createVideoData(entryEl: XmlElement) : YoutubeVideoData {
         const mediaEl = entryEl.getChild("media:group");
         const description = mediaEl.getTextFromChildEl("media:description") ?? "";
         const views = parseInt(
@@ -164,17 +165,18 @@ export class YoutubeRssProcessor implements ILogable {
                 .getValueFromChildEl("media:statistics", "views") ?? "0"
         );
 
-        return {
+        return new YoutubeVideoData({
             id: entryEl.getChild("yt:videoId").getText(),
             title: this._rssFeedParser.getTitleFromElement(entryEl),
             description: this._shortenText(description, this._videoDescriptionMaxLength),
             url: this._rssFeedParser.getLinkFromElement(entryEl),
             thumbnailUrl: mediaEl.getValueFromChildEl("media:thumbnail", "url") ?? "",
-            views: this._formatViewsNumber(views),
+            views: views,
             publishedDateStr: ConverterService.getFormattedDateStr(
-                this._rssFeedParser.getDateFromElement(entryEl)
+                this._rssFeedParser.getDateFromElement(entryEl),
+                "MM.dd"
             )
-        };
+        });
     }
 
     private _fetchYoutubeChannelImageData(channelId: string) : IYoutubeChannelImageData {
@@ -208,8 +210,11 @@ export class YoutubeRssProcessor implements ILogable {
 
         for (const video of allVideos) {
             const stat = statsMap.get(video.id);
-            
-            if (!stat) continue;
+
+            if (!stat || !stat.viewCount) {
+                video.rating = 0;
+                continue;
+            }
 
             video.rating = this._computeStarRating(stat);
         }
@@ -220,23 +225,6 @@ export class YoutubeRssProcessor implements ILogable {
             return text;
 
         return text.substring(0, maxLength - 3) + "...";
-    }
-
-    private _formatViewsNumber(value: number): string {
-        const units: [number, string][] = [
-            [1_000_000_000, "B"],
-            [1_000_000, "M"],
-            [1000, "K"]
-        ];
-
-        for (const [limit, suffix] of units) {
-            if (value >= limit) {
-                const n = value / limit;
-                return (n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)) + suffix;
-            }
-        }
-
-        return value.toString();
     }
 
     private _computeStarRating(videoStatistics: IYoutubeVideoStatistics): number {
