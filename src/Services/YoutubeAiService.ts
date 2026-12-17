@@ -1,6 +1,7 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
 import { LogSeverity } from "../Interfaces/ILogable";
+import { IYoutubeTopicAiSettings } from "../Interfaces/IYoutubeSettings";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
 import { AiStudioServiceBase } from "./AiStudioServiceBase";
@@ -61,11 +62,13 @@ export class YoutubeAiService extends AiStudioServiceBase {
         return mergedDb;
     }
 
-    public classifyMusicTitles(prompt: string, titles: string[]) : boolean[] {
+    public classifyMusicTitles(aiSettings: IYoutubeTopicAiSettings, titles: string[]) : boolean[] {
         try {
-            const extendedPrompt = prompt + `
-                Titles:
-                ${JSON.stringify(titles, null, 2)}
+            const extendedPrompt = `
+                Classify YouTube titles. Output: JSON boolean array in same order.
+                TRUE: ${aiSettings.requirements}.
+                FALSE: ${aiSettings.exclusions}.
+                Titles: ${JSON.stringify(titles, null, 2)}
             `;
             
             const response = super.send<boolean[]>(extendedPrompt);

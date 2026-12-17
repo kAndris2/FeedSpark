@@ -144,10 +144,10 @@ export class YoutubeRssProcessor implements ILogable {
         if (entries.length == 0) {
             return [];
         }
-        else if (topic.aiFilter && topic.prompt) {
+        else if (topic.aiSettings.aiFilter) {
             try {
                 const titles = entries.map(e => this._rssFeedParser.getTitleFromElement(e));
-                const results = this._aiService.classifyMusicTitles(topic.prompt, titles);
+                const results = this._aiService.classifyMusicTitles(topic.aiSettings, titles);
 
                 return entries.filter((_, i) => results[i] === true);
             }
