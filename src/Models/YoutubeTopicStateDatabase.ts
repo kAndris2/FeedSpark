@@ -1,0 +1,33 @@
+import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { IYoutubeTopicStateDatabase } from "../Interfaces/IYoutubeTopicStateDatabase";
+import { ConverterService } from "../Services/ConverterService";
+import { GenericLogger } from "../Services/GenericLogger";
+
+export class YoutubeTopicStateDatabase implements IYoutubeTopicStateDatabase, ILogable {
+    [topic: string]: string | any;
+
+    constructor(db: IYoutubeTopicStateDatabase) {
+        if (!db) return;
+
+        Object.assign(this, db);
+    }
+
+    log(severity: LogSeverity, message: string): void {
+        GenericLogger.addLog(this.constructor.name, message, severity);
+    }
+
+    public add(topic: string) : void {
+        const dateStr = ConverterService.getFormattedDateStr(new Date(), "yyyy-MM-dd");
+        this.log(LogSeverity.Info, `State db has been updated with topic '${topic}' - ${dateStr}`);
+        this[topic] = dateStr;
+    }
+
+    public get(topic: string) : Date {
+        return new Date(this[topic]);
+    }
+
+    public remove(topic: string) : void {
+        delete this[topic];
+        this.log(LogSeverity.Info, `Topic ${topic} has been removed from state db!`);
+    }
+}
