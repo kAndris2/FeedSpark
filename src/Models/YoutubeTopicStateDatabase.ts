@@ -33,7 +33,13 @@ export class YoutubeTopicStateDatabase implements IYoutubeTopicStateDatabase, IL
         return new Date(this[topic]);
     }
 
-    public remove(topic: string) : void {
+    public normalize(topicsInUse: string[]) : void {
+        Object.keys(this)
+            .filter(topic => topicsInUse.indexOf(topic) === -1)
+            .forEach(topic => this._remove(topic));
+    }
+
+    private _remove(topic: string) : void {
         delete this[topic];
         this.log(LogSeverity.Info, `Topic ${topic} has been removed from state db!`);
     }

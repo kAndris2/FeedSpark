@@ -61,6 +61,9 @@ export class YoutubeRssProcessor implements ILogable {
         
         summaries.forEach(s => s.logRandomChannelImageDataUrl());
         this._setRatingOnSummaryVideos(summaries);
+
+        const topicsInUse = channelDb.getTopics();
+        topicDb.normalize(topicsInUse);
         driveService.updateTopicStateDataBase(topicDb);
 
         this.log(LogSeverity.Info, `Summary processing finished! - Total summaries: ${summaries.length} | Total channels: ${channelCount} | Total videos across all channels: ${videoCount}`);
