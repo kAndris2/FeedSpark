@@ -22,7 +22,14 @@ export class YoutubeTopicStateDatabase implements IYoutubeTopicStateDatabase, IL
         this[topic] = dateStr;
     }
 
-    public get(topic: string) : Date {
+    public get(topic: string) : Date | null {
+        const dateStr = this[topic];
+
+        if (!dateStr) {
+            this.add(topic);
+            return null;
+        }
+
         return new Date(this[topic]);
     }
 

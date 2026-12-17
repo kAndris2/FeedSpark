@@ -3,7 +3,6 @@ import { IYoutubeSettings, IYoutubeTopicSettings } from "../Interfaces/IYoutubeS
 
 export class YoutubeSettings implements IYoutubeSettings, ISelfConstructible<IYoutubeSettings> {
     rssVersion!: string;
-    daysToCheck!: number;
     topicSettings!: IYoutubeTopicSettings;
     
     constructor(settings?: IYoutubeSettings) {
@@ -15,7 +14,6 @@ export class YoutubeSettings implements IYoutubeSettings, ISelfConstructible<IYo
     createDefault(): IYoutubeSettings {
         return {
             rssVersion: "Atom",
-            daysToCheck: 0,
             topicSettings: {
                 topics: []
             }
