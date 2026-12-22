@@ -1,6 +1,5 @@
 export interface IYoutubeSettings {
     rssVersion: string;
-    daysToCheck: number;
     topicSettings: IYoutubeTopicSettings;
 }
 
@@ -10,9 +9,15 @@ export interface IYoutubeTopicSettings {
 
 export interface IYoutubeTopic {
     name: string;
+    intervalDays: number;
     needShorts: boolean;
-    aiFilter: boolean;
-    prompt: string;
+    aiSettings: IYoutubeTopicAiSettings;
     skipIfContains: string[];
     ignoredChannelIds: string[];
+}
+
+export interface IYoutubeTopicAiSettings {
+    aiFilter: boolean;
+    requirements: string;
+    exclusions: string;
 }

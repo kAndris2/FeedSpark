@@ -9,6 +9,7 @@ import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeCha
 import { XmlElement } from "../Models/XmlElement";
 import { YoutubeSettings } from "../Models/YoutubeSettings";
 import { YoutubeSummary } from "../Models/YoutubeSummary";
+import { YoutubeTopicStateDatabase } from "../Models/YoutubeTopicStateDatabase";
 import { YoutubeVideoData } from "../Models/YoutubeVideoData";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
@@ -43,15 +44,17 @@ export class YoutubeRssProcessor implements ILogable {
     }
 
     public getSummaries() : YoutubeSummary[] {
-        const periodEnd = new Date();
-        const periodStart = new Date(periodEnd.getTime() - this._config.daysToCheck * 24 * 60 * 60 * 1000);
-
-        this.log(LogSeverity.Info, `Summary collection initiated for the specified interval: From: ${ConverterService.getFormattedDateStr(periodStart)} | To: ${ConverterService.getFormattedDateStr(periodEnd)}`);
-
         const driveService = new YoutubeDriveService();
-        const db = driveService.getClassifiedChannelDataBase();
+        const channelDb = driveService.getClassifiedChannelDataBase();
+        const topicDb = driveService.getTopicStateDataBase();
+
         const summaries = this._config.topicSettings.topics
-            .map(topic => this._createSummary(db, topic, periodStart, periodEnd))
+            .filter(topic => this._isTopicScheduled(topicDb, topic))
+            .map(topic => {
+                const summary = this._createSummary(channelDb, topic);
+                topicDb.add(topic.name);
+                return summary;
+            })
             .filter(summary => summary.channels.length >= 1);
         const channelCount = summaries.reduce((sum, summary) => sum + summary.channels.length, 0);
         const videoCount = summaries.reduce((sum, summary) => sum + summary.count(), 0);
@@ -59,15 +62,34 @@ export class YoutubeRssProcessor implements ILogable {
         summaries.forEach(s => s.logRandomChannelImageDataUrl());
         this._setRatingOnSummaryVideos(summaries);
 
+        const topicsInUse = channelDb.getTopics();
+        topicDb.normalize(topicsInUse);
+        driveService.updateTopicStateDataBase(topicDb);
+
         this.log(LogSeverity.Info, `Summary processing finished! - Total summaries: ${summaries.length} | Total channels: ${channelCount} | Total videos across all channels: ${videoCount}`);
         return summaries;
     }
 
-    private _createSummary(db: ClassifiedYoutubeChannelDatabase, topic: IYoutubeTopic, periodStart: Date, periodEnd: Date) : YoutubeSummary {
-        this.log(LogSeverity.Info, `Summary creation started for topic '${topic.name}'.`);
+    private _isTopicScheduled(topicDb: YoutubeTopicStateDatabase, topic: IYoutubeTopic) : boolean {
+        const lastRunDate = topicDb.get(topic.name);
+
+        if (!lastRunDate) return false;
+
+        const diffInDays = Math.floor(
+            Math.abs(lastRunDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+        );
+
+        return diffInDays >= topic.intervalDays;
+    }
+
+    private _createSummary(channelDb: ClassifiedYoutubeChannelDatabase, topic: IYoutubeTopic) : YoutubeSummary {
+        const periodEnd = new Date();
+        const periodStart = new Date(periodEnd.getTime() - topic.intervalDays * 24 * 60 * 60 * 1000);
+
+        this.log(LogSeverity.Info, `Summary creation started for topic '${topic.name}'. From: ${ConverterService.getFormattedDateStr(periodStart)} | To: ${ConverterService.getFormattedDateStr(periodEnd)}`);
         
         const ignoredChannelIds = new Set(topic.ignoredChannelIds ?? []);
-        const channelIds = db.getChannelIdsByTopic(topic.name)
+        const channelIds = channelDb.getChannelIdsByTopic(topic.name)
             .filter(channelId => !ignoredChannelIds.has(channelId));
 
         this.log(LogSeverity.Info, `Found ${channelIds.length} relevant channels.`);
@@ -95,6 +117,12 @@ export class YoutubeRssProcessor implements ILogable {
 
         if (entries.length == 0) return null;
 
+        const videos = entries
+            .map(e => this._createVideoData(e))
+            .filter(v => v.views != 0);
+        
+        if (videos.length === 0) return null;
+
         const channelImgs = this._youtubeService.fetchYoutubeChannelImageData(channelId);
 
         return {
@@ -102,8 +130,7 @@ export class YoutubeRssProcessor implements ILogable {
             url: authorEl.getTextFromChildEl("uri") ?? "",
             avatarUrl: channelImgs.avatarUrl,
             bannerUrl: channelImgs.bannerUrl,
-            videos: entries.map(e => this._createVideoData(e))
-                .filter(v => v.views != 0)
+            videos: videos
         };
     }
 
@@ -144,10 +171,10 @@ export class YoutubeRssProcessor implements ILogable {
         if (entries.length == 0) {
             return [];
         }
-        else if (topic.aiFilter && topic.prompt) {
+        else if (topic.aiSettings.aiFilter) {
             try {
                 const titles = entries.map(e => this._rssFeedParser.getTitleFromElement(e));
-                const results = this._aiService.classifyMusicTitles(topic.prompt, titles);
+                const results = this._aiService.classifyMusicTitles(topic.aiSettings, titles);
 
                 return entries.filter((_, i) => results[i] === true);
             }
