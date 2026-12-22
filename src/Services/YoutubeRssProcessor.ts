@@ -117,6 +117,12 @@ export class YoutubeRssProcessor implements ILogable {
 
         if (entries.length == 0) return null;
 
+        const videos = entries
+            .map(e => this._createVideoData(e))
+            .filter(v => v.views != 0);
+        
+        if (videos.length === 0) return null;
+
         const channelImgs = this._youtubeService.fetchYoutubeChannelImageData(channelId);
 
         return {
@@ -124,8 +130,7 @@ export class YoutubeRssProcessor implements ILogable {
             url: authorEl.getTextFromChildEl("uri") ?? "",
             avatarUrl: channelImgs.avatarUrl,
             bannerUrl: channelImgs.bannerUrl,
-            videos: entries.map(e => this._createVideoData(e))
-                .filter(v => v.views != 0)
+            videos: videos
         };
     }
 
