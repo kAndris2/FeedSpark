@@ -9,14 +9,6 @@ export interface IVideoCatalogItem {
     language: string;
 }
 
-export interface IMovieCatalogItem extends IVideoCatalogItem {
-    releaseYear: number;
-}
-
-export interface ISeriesCatalogItem extends IVideoCatalogItem {
-    season: string;
-}
-
 export interface ITitleInfo {
     primaryTitle: string;
     secondaryTitle: string;

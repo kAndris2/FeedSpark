@@ -1,4 +1,5 @@
-import { IMovieCatalogItem, ISeriesCatalogItem } from "../Interfaces/IVideoCatalogItem";
+import { IMovieCatalogItem } from "../Interfaces/IMovieCatalogItem";
+import { ISeriesCatalogItem } from "../Interfaces/ISeriesCatalogItem";
 
 interface ICatalogItemMap {
     movie: IMovieCatalogItem;
