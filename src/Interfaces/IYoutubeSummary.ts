@@ -7,13 +7,6 @@ export interface IYoutubeSummary {
     topic: string;
 }
 
-export interface IYoutubeInactiveChannelData {
-    name: string;
-    url: string;
-    avatarUrl: string;
-    bannerUrl: string;
-}
-
 export interface IYoutubeVideoStatistics {
     videoId: string;
     likeCount: number;
