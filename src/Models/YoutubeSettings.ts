@@ -1,5 +1,6 @@
 import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
-import { IYoutubeSettings, IYoutubeTopicSettings } from "../Interfaces/IYoutubeSettings";
+import { IYoutubeSettings } from "../Interfaces/IYoutubeSettings";
+import { IYoutubeTopicSettings } from "../Interfaces/IYoutubeTopicSettings";
 
 export class YoutubeSettings implements IYoutubeSettings, ISelfConstructible<IYoutubeSettings> {
     rssVersion!: string;

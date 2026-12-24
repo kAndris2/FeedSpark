@@ -1,10 +1,8 @@
+import { IYoutubeTopicSettings } from "./IYoutubeTopicSettings";
+
 export interface IYoutubeSettings {
     rssVersion: string;
     topicSettings: IYoutubeTopicSettings;
-}
-
-export interface IYoutubeTopicSettings {
-    topics: IYoutubeTopic[];
 }
 
 export interface IYoutubeTopic {

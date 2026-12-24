@@ -1,7 +1,7 @@
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
 import { ILogable } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
-import { IYoutubeTopicSettings } from "../Interfaces/IYoutubeSettings";
+import { IYoutubeTopicSettings } from "../Interfaces/IYoutubeTopicSettings";
 import { LogSeverity } from "../Misc/LogSeverity";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
 import { GenericLogger } from "./GenericLogger";
