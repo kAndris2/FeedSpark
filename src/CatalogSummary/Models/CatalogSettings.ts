@@ -1,5 +1,5 @@
 import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
-import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
+import { ISelfConstructible } from "../../Interfaces/ISelfConstructible";
 
 export class CatalogSettings implements ICatalogSettings, ISelfConstructible<ICatalogSettings> {
     genreBlackList!: string[];

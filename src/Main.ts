@@ -1,8 +1,8 @@
 import { IAppSettings } from "./Interfaces/IAppSettings";
 import { LogSeverity } from "./Misc/LogSeverity";
 import { YoutubeSettings } from "./Models/YoutubeSettings";
-import { CatalogMailService } from "./Services/CatalogMailService";
-import { CatalogService } from "./Services/CatalogService";
+import { CatalogMailService } from "./CatalogSummary/Services/CatalogMailService";
+import { CatalogService } from "./CatalogSummary/Services/CatalogService";
 import { DriveService } from "./Services/DriveService";
 import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";

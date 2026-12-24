@@ -7,7 +7,7 @@ import { YoutubeSettings } from "./YoutubeSettings";
 import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
 import { LoggerSettings } from "./LoggerSettings";
 import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
-import { CatalogSettings } from "./CatalogSettings";
+import { CatalogSettings } from "../CatalogSummary/Models/CatalogSettings";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 import { YoutubeChannelInactivityCheckerSettings } from "./YoutubeChannelInactivityCheckerSettings";
 

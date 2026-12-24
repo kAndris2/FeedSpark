@@ -1,6 +1,6 @@
 import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
 import { ICatalogSummary } from "../Interfaces/ICatalogSummary";
-import { ISummary } from "../Interfaces/ISummary";
+import { ISummary } from "../../Interfaces/ISummary";
 
 export class CatalogSummary implements ISummary, ICatalogSummary {
     catalogItemTypeMap!: Map<string, CatalogItemUnion[]>;
