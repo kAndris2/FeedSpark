@@ -7,12 +7,6 @@ export interface IYoutubeSummary {
     topic: string;
 }
 
-export interface IYoutubeChannelImageData {
-    channelId: string;
-    avatarUrl: string;
-    bannerUrl: string;
-}
-
 export interface IYoutubeInactiveChannelData {
     name: string;
     url: string;
