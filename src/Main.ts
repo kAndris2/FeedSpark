@@ -1,6 +1,6 @@
 import { IAppSettings } from "./Interfaces/IAppSettings";
 import { LogSeverity } from "./Misc/LogSeverity";
-import { YoutubeSettings } from "./Models/YoutubeSettings";
+import { YoutubeSettings } from "./YouTube/VideoSummary/Models/YoutubeSettings";
 import { CatalogMailService } from "./CatalogSummary/Services/CatalogMailService";
 import { CatalogService } from "./CatalogSummary/Services/CatalogService";
 import { DriveService } from "./Services/DriveService";
@@ -10,8 +10,8 @@ import { YoutubeAiService } from "./Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./YouTube/ChannelDatabase/Services/YoutubeChannelClassifier";
 import { YoutubeInactiveChannelCollector } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollector";
 import { YoutubeInactiveChannelCollectorMailService } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollectorMailService";
-import { YoutubeMailService } from "./Services/YoutubeMailService";
-import { YoutubeRssProcessor } from "./Services/YoutubeRssProcessor";
+import { YoutubeMailService } from "./YouTube/VideoSummary/Services/YoutubeMailService";
+import { YoutubeRssProcessor } from "./YouTube/VideoSummary/Services/YoutubeRssProcessor";
 
 const driveService = new DriveService();
 let configBase: IAppSettings;

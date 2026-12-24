@@ -1,5 +1,5 @@
 import { YoutubeSummary } from "../Models/YoutubeSummary";
-import { MailServiceBase } from "./MailServiceBase";
+import { MailServiceBase } from "../../../Services/MailServiceBase";
 
 export class YoutubeMailService extends MailServiceBase<YoutubeSummary> {
     public sendSummary(summary: YoutubeSummary) : void {

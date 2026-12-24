@@ -1,5 +1,5 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
-import { IYoutubeTopicAiSettings } from "../Interfaces/IYoutubeTopicAiSettings";
+import { IYoutubeTopicAiSettings } from "../YouTube/VideoSummary/Interfaces/IYoutubeTopicAiSettings";
 import { LogSeverity } from "../Misc/LogSeverity";
 import { PropertyType } from "../Misc/PropertyType";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
