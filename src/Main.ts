@@ -8,8 +8,8 @@ import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";
 import { YoutubeAiService } from "./Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./Services/YoutubeChannelClassifier";
-import { YoutubeInactiveChannelCollector } from "./Services/YoutubeInactiveChannelCollector";
-import { YoutubeInactiveChannelCollectorMailService } from "./Services/YoutubeInactiveChannelCollectorMailService";
+import { YoutubeInactiveChannelCollector } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollector";
+import { YoutubeInactiveChannelCollectorMailService } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollectorMailService";
 import { YoutubeMailService } from "./Services/YoutubeMailService";
 import { YoutubeRssProcessor } from "./Services/YoutubeRssProcessor";
 

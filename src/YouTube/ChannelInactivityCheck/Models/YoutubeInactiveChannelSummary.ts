@@ -1,5 +1,5 @@
-import { ISummary } from "../Interfaces/ISummary";
-import { IYoutubeInactiveChannelData } from "../Interfaces/IYoutubeInactiveChannelData";
+import { ISummary } from "../../../Interfaces/ISummary";
+import { IYoutubeInactiveChannelData } from "../Interface/IYoutubeInactiveChannelData";
 
 export class YoutubeInactiveChannelSummary implements ISummary {
     channels!: IYoutubeInactiveChannelData[];

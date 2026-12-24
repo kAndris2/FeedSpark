@@ -1,7 +1,7 @@
 import { IAiStudioSettings } from "./IAiStudioSettings";
 import { ICatalogSettings } from "./ICatalogSettings";
 import { ILoggerSettings } from "./ILoggerSettings";
-import { IYoutubeChannelInactivityCheckerSettings } from "./IYoutubeChannelInactivityCheckerSettings";
+import { IYoutubeChannelInactivityCheckerSettings } from "../YouTube/ChannelInactivityCheck/Interface/IYoutubeChannelInactivityCheckerSettings";
 import { IYoutubeSettings } from "./IYoutubeSettings";
 
 export interface IAppSettings {
