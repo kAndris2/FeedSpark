@@ -1,6 +1,7 @@
 import { ILogable } from "../Interfaces/ILogable";
 import { IRssFeedParser } from "../Interfaces/IRssFeedParser";
-import { IYoutubeChannelData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeChannelData } from "../Interfaces/IYoutubeChannelData";
+import { IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { IYoutubeTopic } from "../Interfaces/IYoutubeTopic";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { LogSeverity } from "../Misc/LogSeverity";

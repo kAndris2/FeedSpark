@@ -1,18 +1,10 @@
-import { YoutubeVideoData } from "../Models/YoutubeVideoData";
+import { IYoutubeChannelData } from "./IYoutubeChannelData";
 
 export interface IYoutubeSummary {
     channels: IYoutubeChannelData[];
     periodStartStr: string;
     periodEndStr: string;
     topic: string;
-}
-
-export interface IYoutubeChannelData {
-    name: string;
-    url: string;
-    avatarUrl: string;
-    bannerUrl: string;
-    videos: YoutubeVideoData[];
 }
 
 export interface IYoutubeChannelImageData {
