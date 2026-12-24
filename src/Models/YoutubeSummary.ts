@@ -1,6 +1,7 @@
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
 import { ISummary } from "../Interfaces/ISummary";
 import { IYoutubeChannelData, IYoutubeSummary } from "../Interfaces/IYoutubeSummary";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { GenericLogger } from "../Services/GenericLogger";
 
 export class YoutubeSummary implements ISummary, IYoutubeSummary, ILogable {

@@ -1,4 +1,5 @@
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { SummaryIcons } from "../Misc/SummaryIcons";
 import { GenericLogger } from "./GenericLogger";
 

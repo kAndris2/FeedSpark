@@ -1,5 +1,6 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";

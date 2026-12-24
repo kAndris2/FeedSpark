@@ -1,6 +1,6 @@
 import { IAppSettings } from "../Interfaces/IAppSettings";
 import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
-import { LogSeverity } from "../Interfaces/ILogable";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { AppSettings } from "../Models/AppSettings";
 import { DriveServiceBase } from "./DriveServiceBase";

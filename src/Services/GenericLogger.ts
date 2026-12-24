@@ -1,5 +1,5 @@
-import { LogSeverity } from "../Interfaces/ILogable";
 import { ILogEntry } from "../Interfaces/ILogEntry";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { LogEntry } from "../Models/LogEntry";
 
 export class GenericLogger {

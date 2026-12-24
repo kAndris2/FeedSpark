@@ -1,5 +1,5 @@
 import { IAppSettings } from "./Interfaces/IAppSettings";
-import { LogSeverity } from "./Interfaces/ILogable";
+import { LogSeverity } from "./Misc/LogSeverity";
 import { YoutubeSettings } from "./Models/YoutubeSettings";
 import { CatalogMailService } from "./Services/CatalogMailService";
 import { CatalogService } from "./Services/CatalogService";

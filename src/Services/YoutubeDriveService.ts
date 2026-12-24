@@ -1,6 +1,6 @@
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
-import { LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeTopicStateDatabase } from "../Interfaces/IYoutubeTopicStateDatabase";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
 import { YoutubeTopicStateDatabase } from "../Models/YoutubeTopicStateDatabase";
 import { DriveServiceBase } from "./DriveServiceBase";

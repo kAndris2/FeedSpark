@@ -1,7 +1,7 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
-import { LogSeverity } from "../Interfaces/ILogable";
 import { IYoutubeTopicAiSettings } from "../Interfaces/IYoutubeSettings";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
 import { AiStudioServiceBase } from "./AiStudioServiceBase";

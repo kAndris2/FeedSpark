@@ -1,7 +1,8 @@
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 import { IYoutubeInactiveChannelData } from "../Interfaces/IYoutubeSummary";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { YoutubeInactiveChannelSummary } from "../Models/YoutubeInactiveChannelSummary";
 import { GenericLogger } from "./GenericLogger";
 import { YoutubeService } from "./YoutubeService";

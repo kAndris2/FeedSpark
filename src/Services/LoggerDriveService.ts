@@ -1,5 +1,5 @@
-import { LogSeverity } from "../Interfaces/ILogable";
 import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ConverterService } from "./ConverterService";
 import { DriveServiceBase } from "./DriveServiceBase";
 import { GenericLogger } from "./GenericLogger";

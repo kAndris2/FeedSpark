@@ -1,8 +1,9 @@
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
 import { IYoutubeChannelImageData, IYoutubeVideoStatistics } from "../Interfaces/IYoutubeSummary";
 import { GeneralService } from "../Misc/GeneralService";
 import { HelperConstants } from "../Misc/HelperConstants";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";

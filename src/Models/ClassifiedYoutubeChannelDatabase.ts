@@ -1,5 +1,6 @@
 import { IClassifiedYoutubeChannelDatabase, IClassifiedYoutubeChannelInfo } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
-import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { ILogable } from "../Interfaces/ILogable";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { GenericLogger } from "../Services/GenericLogger";
 
 export class ClassifiedYoutubeChannelDatabase implements IClassifiedYoutubeChannelDatabase, ILogable {

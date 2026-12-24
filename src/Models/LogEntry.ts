@@ -1,5 +1,5 @@
-import { LogSeverity } from "../Interfaces/ILogable";
 import { ILogEntry } from "../Interfaces/ILogEntry";
+import { LogSeverity } from "../Misc/LogSeverity";
 import { ConverterService } from "../Services/ConverterService";
 
 export class LogEntry implements ILogEntry {

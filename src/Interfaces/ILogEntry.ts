@@ -1,4 +1,4 @@
-import { LogSeverity } from "./ILogable";
+import { LogSeverity } from "../Misc/LogSeverity";
 
 export interface ILogEntry {
     date: Date;
