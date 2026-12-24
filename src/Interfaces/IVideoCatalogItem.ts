@@ -1,8 +1,5 @@
-export interface ICatalogItem {
+export interface IVideoCatalogItem {
     $type: string;
-}
-
-export interface IVideoCatalogItem extends ICatalogItem {
     quality: string;
     posterUrl: string;
     backdropUrl: string;
