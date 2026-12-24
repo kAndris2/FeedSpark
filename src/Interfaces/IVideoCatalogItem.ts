@@ -1,3 +1,5 @@
+import { ITitleInfo } from "./ITitleInfo";
+
 export interface IVideoCatalogItem {
     $type: string;
     quality: string;
@@ -7,9 +9,4 @@ export interface IVideoCatalogItem {
     genres: string[];
     titleInfo: ITitleInfo;
     language: string;
-}
-
-export interface ITitleInfo {
-    primaryTitle: string;
-    secondaryTitle: string;
 }
