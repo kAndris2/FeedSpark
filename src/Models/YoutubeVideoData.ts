@@ -1,4 +1,4 @@
-import { IYoutubeVideoData } from "../Interfaces/IYoutubeSummary";
+import { IYoutubeVideoData } from "../Interfaces/IYoutubeVideoData";
 
 export class YoutubeVideoData implements IYoutubeVideoData {
     id!: string;
