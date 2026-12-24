@@ -1,10 +1,10 @@
-import { IYoutubeTopicStateDatabase } from "../YouTube/VideoSummary/Interfaces/IYoutubeTopicStateDatabase";
-import { LogSeverity } from "../Misc/LogSeverity";
-import { ClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
-import { YoutubeTopicStateDatabase } from "../YouTube/VideoSummary/Models/YoutubeTopicStateDatabase";
-import { DriveServiceBase } from "./DriveServiceBase";
-import { GenericLogger } from "./GenericLogger";
-import { IClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
+import { IYoutubeTopicStateDatabase } from "../../VideoSummary/Interfaces/IYoutubeTopicStateDatabase";
+import { LogSeverity } from "../../../Misc/LogSeverity";
+import { ClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
+import { YoutubeTopicStateDatabase } from "../../VideoSummary/Models/YoutubeTopicStateDatabase";
+import { DriveServiceBase } from "../../../Services/DriveServiceBase";
+import { GenericLogger } from "../../../Services/GenericLogger";
+import { IClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
 
 export class YoutubeDriveService extends DriveServiceBase {
     private readonly _classifiedChannelsFilename: string = "youtube_channels";

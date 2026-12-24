@@ -1,13 +1,13 @@
-import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
-import { IYoutubeTopicAiSettings } from "../YouTube/VideoSummary/Interfaces/IYoutubeTopicAiSettings";
-import { LogSeverity } from "../Misc/LogSeverity";
-import { PropertyType } from "../Misc/PropertyType";
-import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
-import { IClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
-import { ClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
-import { AiStudioServiceBase } from "./AiStudioServiceBase";
-import { GenericLogger } from "./GenericLogger";
-import { PropertyService } from "./PropertyService";
+import { IAiStudioSettings } from "../../../Interfaces/IAiStudioSettings";
+import { IYoutubeTopicAiSettings } from "../../VideoSummary/Interfaces/IYoutubeTopicAiSettings";
+import { LogSeverity } from "../../../Misc/LogSeverity";
+import { PropertyType } from "../../../Misc/PropertyType";
+import { ScriptPropertiesKeyVault } from "../../../Misc/ScriptPropertiesKeyVault";
+import { IClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
+import { ClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
+import { AiStudioServiceBase } from "../../../Services/AiStudioServiceBase";
+import { GenericLogger } from "../../../Services/GenericLogger";
+import { PropertyService } from "../../../Services/PropertyService";
 
 export class YoutubeAiService extends AiStudioServiceBase {
     private readonly _channelClassifierPrompt: string;

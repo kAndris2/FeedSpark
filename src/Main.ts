@@ -6,7 +6,7 @@ import { CatalogService } from "./CatalogSummary/Services/CatalogService";
 import { DriveService } from "./Services/DriveService";
 import { GenericLogger } from "./Services/GenericLogger";
 import { LoggerDriveService } from "./Services/LoggerDriveService";
-import { YoutubeAiService } from "./Services/YoutubeAiService";
+import { YoutubeAiService } from "./YouTube/Common/Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./YouTube/ChannelDatabase/Services/YoutubeChannelClassifier";
 import { YoutubeInactiveChannelCollector } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollector";
 import { YoutubeInactiveChannelCollectorMailService } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollectorMailService";

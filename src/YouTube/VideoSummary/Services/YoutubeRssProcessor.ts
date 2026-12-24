@@ -18,9 +18,9 @@ import { ConverterService } from "../../../Services/ConverterService";
 import { GenericLogger } from "../../../Services/GenericLogger";
 import { PropertyService } from "../../../Services/PropertyService";
 import { RssFeedParserFactory } from "../../../Services/RssFeedParserFactory";
-import { YoutubeAiService } from "../../../Services/YoutubeAiService";
-import { YoutubeDriveService } from "../../../Services/YoutubeDriveService";
-import { YoutubeService } from "../../../Services/YoutubeService";
+import { YoutubeAiService } from "../../Common/Services/YoutubeAiService";
+import { YoutubeDriveService } from "../../Common/Services/YoutubeDriveService";
+import { YoutubeService } from "../../Common/Services/YoutubeService";
 
 export class YoutubeRssProcessor implements ILogable {
     private readonly _youtubeService: YoutubeService;
