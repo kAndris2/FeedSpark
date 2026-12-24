@@ -1,9 +1,5 @@
+import { IClassifiedYoutubeChannelInfo } from "./IClassifiedYoutubeChannelInfo";
+
 export interface IClassifiedYoutubeChannelDatabase {
     [channelId: string]: IClassifiedYoutubeChannelInfo;
-}
-
-export interface IClassifiedYoutubeChannelInfo {
-    channel: string;
-    unClassified: boolean;
-    topics: string[];
 }
