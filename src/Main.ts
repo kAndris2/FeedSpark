@@ -1,11 +1,11 @@
-import { IAppSettings } from "./Interfaces/IAppSettings";
-import { LogSeverity } from "./Misc/LogSeverity";
+import { IAppSettings } from "./Common/Interfaces/IAppSettings";
+import { LogSeverity } from "./Common/Misc/LogSeverity";
 import { YoutubeSettings } from "./YouTube/VideoSummary/Models/YoutubeSettings";
 import { CatalogMailService } from "./CatalogSummary/Services/CatalogMailService";
 import { CatalogService } from "./CatalogSummary/Services/CatalogService";
-import { DriveService } from "./Services/DriveService";
-import { GenericLogger } from "./Services/GenericLogger";
-import { LoggerDriveService } from "./Services/LoggerDriveService";
+import { DriveService } from "./Common/Services/DriveService";
+import { GenericLogger } from "./Common/Services/GenericLogger";
+import { LoggerDriveService } from "./Common/Services/LoggerDriveService";
 import { YoutubeAiService } from "./YouTube/Common/Services/YoutubeAiService";
 import { YoutubeChannelClassifier } from "./YouTube/ChannelDatabase/Services/YoutubeChannelClassifier";
 import { YoutubeInactiveChannelCollector } from "./YouTube/ChannelInactivityCheck/Services/YoutubeInactiveChannelCollector";

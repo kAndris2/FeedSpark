@@ -1,10 +1,10 @@
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
-import { ILogable } from "../../../Interfaces/ILogable";
+import { ILogable } from "../../../Common/Interfaces/ILogable";
 import { IYoutubeChannel } from "../../Common/Interfaces/IYoutubeChannel";
 import { IYoutubeTopicSettings } from "../../VideoSummary/Interfaces/IYoutubeTopicSettings";
-import { LogSeverity } from "../../../Misc/LogSeverity";
+import { LogSeverity } from "../../../Common/Misc/LogSeverity";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
-import { GenericLogger } from "../../../Services/GenericLogger";
+import { GenericLogger } from "../../../Common/Services/GenericLogger";
 import { YoutubeAiService } from "../../Common/Services/YoutubeAiService";
 import { YoutubeDriveService } from "../../Common/Services/YoutubeDriveService";
 import { YoutubeService } from "../../Common/Services/YoutubeService";

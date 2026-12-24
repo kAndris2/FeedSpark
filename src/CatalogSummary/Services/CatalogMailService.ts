@@ -1,5 +1,5 @@
 import { CatalogSummary } from "../Models/CatalogSummary";
-import { MailServiceBase } from "../../Services/MailServiceBase";
+import { MailServiceBase } from "../../Common/Services/MailServiceBase";
 
 export class CatalogMailService extends MailServiceBase<CatalogSummary> {
     public sendSummary(summary: CatalogSummary): void {

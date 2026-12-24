@@ -1,4 +1,4 @@
-import { ISelfConstructible } from "../../../Interfaces/ISelfConstructible";
+import { ISelfConstructible } from "../../../Common/Interfaces/ISelfConstructible";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 
 export class YoutubeChannelInactivityCheckerSettings implements IYoutubeChannelInactivityCheckerSettings, ISelfConstructible<IYoutubeChannelInactivityCheckerSettings> {

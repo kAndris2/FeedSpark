@@ -1,11 +1,11 @@
 import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
-import { ILogable } from "../../Interfaces/ILogable";
+import { ILogable } from "../../Common/Interfaces/ILogable";
 import { CatalogCategory } from "../Misc/CatalogCategory";
 import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
-import { LogSeverity } from "../../Misc/LogSeverity";
+import { LogSeverity } from "../../Common/Misc/LogSeverity";
 import { CatalogSummary } from "../Models/CatalogSummary";
-import { DriveService } from "../../Services/DriveService";
-import { GenericLogger } from "../../Services/GenericLogger";
+import { DriveService } from "../../Common/Services/DriveService";
+import { GenericLogger } from "../../Common/Services/GenericLogger";
 
 export class CatalogService implements ILogable {
     private readonly _driveService: DriveService;

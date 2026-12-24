@@ -1,15 +1,15 @@
 import { IAppSettings } from "../Interfaces/IAppSettings";
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
 import { ISelfConstructible } from "../Interfaces/ISelfConstructible";
-import { IYoutubeSettings } from "../YouTube/VideoSummary/Interfaces/IYoutubeSettings";
+import { IYoutubeSettings } from "../../YouTube/VideoSummary/Interfaces/IYoutubeSettings";
 import { AiStudioSettings } from "./AiStudioSettings";
-import { YoutubeSettings } from "../YouTube/VideoSummary/Models/YoutubeSettings";
+import { YoutubeSettings } from "../../YouTube/VideoSummary/Models/YoutubeSettings";
 import { ILoggerSettings } from "../Interfaces/ILoggerSettings";
 import { LoggerSettings } from "./LoggerSettings";
-import { CatalogSettings } from "../CatalogSummary/Models/CatalogSettings";
-import { IYoutubeChannelInactivityCheckerSettings } from "../YouTube/ChannelInactivityCheck/Interfaces/IYoutubeChannelInactivityCheckerSettings";
-import { ICatalogSettings } from "../CatalogSummary/Interfaces/ICatalogSettings";
-import { YoutubeChannelInactivityCheckerSettings } from "../YouTube/ChannelInactivityCheck/Models/YoutubeChannelInactivityCheckerSettings";
+import { CatalogSettings } from "../../CatalogSummary/Models/CatalogSettings";
+import { IYoutubeChannelInactivityCheckerSettings } from "../../YouTube/ChannelInactivityCheck/Interfaces/IYoutubeChannelInactivityCheckerSettings";
+import { ICatalogSettings } from "../../CatalogSummary/Interfaces/ICatalogSettings";
+import { YoutubeChannelInactivityCheckerSettings } from "../../YouTube/ChannelInactivityCheck/Models/YoutubeChannelInactivityCheckerSettings";
 
 export class AppSettings implements IAppSettings, ISelfConstructible<IAppSettings> {
     loggerSettings!: ILoggerSettings;

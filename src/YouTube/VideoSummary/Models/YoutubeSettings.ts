@@ -1,4 +1,4 @@
-import { ISelfConstructible } from "../../../Interfaces/ISelfConstructible";
+import { ISelfConstructible } from "../../../Common/Interfaces/ISelfConstructible";
 import { IYoutubeSettings } from "../Interfaces/IYoutubeSettings";
 import { IYoutubeTopicSettings } from "../Interfaces/IYoutubeTopicSettings";
 

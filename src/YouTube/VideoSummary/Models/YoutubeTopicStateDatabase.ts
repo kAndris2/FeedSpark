@@ -1,8 +1,8 @@
-import { ILogable } from "../../../Interfaces/ILogable";
+import { ILogable } from "../../../Common/Interfaces/ILogable";
 import { IYoutubeTopicStateDatabase } from "../Interfaces/IYoutubeTopicStateDatabase";
-import { LogSeverity } from "../../../Misc/LogSeverity";
-import { ConverterService } from "../../../Services/ConverterService";
-import { GenericLogger } from "../../../Services/GenericLogger";
+import { LogSeverity } from "../../../Common/Misc/LogSeverity";
+import { ConverterService } from "../../../Common/Services/ConverterService";
+import { GenericLogger } from "../../../Common/Services/GenericLogger";
 
 export class YoutubeTopicStateDatabase implements IYoutubeTopicStateDatabase, ILogable {
     [topic: string]: string | any;

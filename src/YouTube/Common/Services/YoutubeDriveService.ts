@@ -1,9 +1,9 @@
 import { IYoutubeTopicStateDatabase } from "../../VideoSummary/Interfaces/IYoutubeTopicStateDatabase";
-import { LogSeverity } from "../../../Misc/LogSeverity";
+import { LogSeverity } from "../../../Common/Misc/LogSeverity";
 import { ClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
 import { YoutubeTopicStateDatabase } from "../../VideoSummary/Models/YoutubeTopicStateDatabase";
-import { DriveServiceBase } from "../../../Services/DriveServiceBase";
-import { GenericLogger } from "../../../Services/GenericLogger";
+import { DriveServiceBase } from "../../../Common/Services/DriveServiceBase";
+import { GenericLogger } from "../../../Common/Services/GenericLogger";
 import { IClassifiedYoutubeChannelDatabase } from "../../ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
 
 export class YoutubeDriveService extends DriveServiceBase {

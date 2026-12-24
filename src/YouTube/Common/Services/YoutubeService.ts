@@ -1,15 +1,15 @@
-import { ILogable } from "../../../Interfaces/ILogable";
+import { ILogable } from "../../../Common/Interfaces/ILogable";
 import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
 import { IYoutubeChannelImageData } from "../Interfaces/IYoutubeChannelImageData";
 import { IYoutubeVideoStatistics } from "../../VideoSummary/Interfaces/IYoutubeVideoStatistics";
-import { GeneralService } from "../../../Misc/GeneralService";
-import { HelperConstants } from "../../../Misc/HelperConstants";
-import { LogSeverity } from "../../../Misc/LogSeverity";
-import { PropertyType } from "../../../Misc/PropertyType";
-import { ScriptPropertiesKeyVault } from "../../../Misc/ScriptPropertiesKeyVault";
-import { ConverterService } from "../../../Services/ConverterService";
-import { GenericLogger } from "../../../Services/GenericLogger";
-import { PropertyService } from "../../../Services/PropertyService";
+import { GeneralService } from "../../../Common/Misc/GeneralService";
+import { HelperConstants } from "../../../Common/Misc/HelperConstants";
+import { LogSeverity } from "../../../Common/Misc/LogSeverity";
+import { PropertyType } from "../../../Common/Misc/PropertyType";
+import { ScriptPropertiesKeyVault } from "../../../Common/Misc/ScriptPropertiesKeyVault";
+import { ConverterService } from "../../../Common/Services/ConverterService";
+import { GenericLogger } from "../../../Common/Services/GenericLogger";
+import { PropertyService } from "../../../Common/Services/PropertyService";
 
 export class YoutubeService implements ILogable {
     private readonly _channelUrlTemplate!: string;

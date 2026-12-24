@@ -1,5 +1,5 @@
 import { YoutubeInactiveChannelSummary } from "../Models/YoutubeInactiveChannelSummary";
-import { MailServiceBase } from "../../../Services/MailServiceBase";
+import { MailServiceBase } from "../../../Common/Services/MailServiceBase";
 
 export class YoutubeInactiveChannelCollectorMailService extends MailServiceBase<YoutubeInactiveChannelSummary> {
     public sendSummary(summary: YoutubeInactiveChannelSummary): void {

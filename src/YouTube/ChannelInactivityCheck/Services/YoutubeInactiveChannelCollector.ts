@@ -1,10 +1,10 @@
-import { ILogable } from "../../../Interfaces/ILogable";
+import { ILogable } from "../../../Common/Interfaces/ILogable";
 import { IYoutubeChannel } from "../../Common/Interfaces/IYoutubeChannel";
 import { IYoutubeChannelInactivityCheckerSettings } from "../Interfaces/IYoutubeChannelInactivityCheckerSettings";
 import { IYoutubeInactiveChannelData } from "../Interfaces/IYoutubeInactiveChannelData";
-import { LogSeverity } from "../../../Misc/LogSeverity";
+import { LogSeverity } from "../../../Common/Misc/LogSeverity";
 import { YoutubeInactiveChannelSummary } from "../Models/YoutubeInactiveChannelSummary";
-import { GenericLogger } from "../../../Services/GenericLogger";
+import { GenericLogger } from "../../../Common/Services/GenericLogger";
 import { YoutubeService } from "../../Common/Services/YoutubeService";
 
 export class YoutubeInactiveChannelCollector implements ILogable {
