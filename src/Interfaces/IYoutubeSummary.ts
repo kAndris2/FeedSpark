@@ -6,10 +6,3 @@ export interface IYoutubeSummary {
     periodEndStr: string;
     topic: string;
 }
-
-export interface IYoutubeVideoStatistics {
-    videoId: string;
-    likeCount: number;
-    viewCount: number;
-    commentCount: number;
-}
