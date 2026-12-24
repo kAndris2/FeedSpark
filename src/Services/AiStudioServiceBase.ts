@@ -1,11 +1,12 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
 import { ILogable } from "../Interfaces/ILogable";
 import { LogSeverity } from "../Misc/LogSeverity";
+import { PropertyType } from "../Misc/PropertyType";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
 import { HttpRequestManager } from "./HttpRequestManager";
-import { PropertyService, PropertyType } from "./PropertyService";
+import { PropertyService } from "./PropertyService";
 
 export abstract class AiStudioServiceBase implements ILogable {
     private readonly _apiKey: string;

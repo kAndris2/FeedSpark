@@ -1,9 +1,5 @@
+import { PropertyType } from "../Misc/PropertyType";
 import { ConverterService } from "./ConverterService";
-
-export enum PropertyType {
-    Script,
-    User
-};
 
 export class PropertyService {
     public static getProperty<T>(key: string, type: 'string' | 'number' | 'boolean', propType: PropertyType) : T {

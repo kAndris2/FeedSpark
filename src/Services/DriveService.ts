@@ -1,11 +1,12 @@
 import { IAppSettings } from "../Interfaces/IAppSettings";
 import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
 import { LogSeverity } from "../Misc/LogSeverity";
+import { PropertyType } from "../Misc/PropertyType";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { AppSettings } from "../Models/AppSettings";
 import { DriveServiceBase } from "./DriveServiceBase";
 import { GenericLogger } from "./GenericLogger";
-import { PropertyService, PropertyType } from "./PropertyService";
+import { PropertyService } from "./PropertyService";
 
 export class DriveService extends DriveServiceBase {
     override log(severity: LogSeverity, message: string): void {

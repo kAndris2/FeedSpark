@@ -5,10 +5,11 @@ import { IYoutubeVideoStatistics } from "../Interfaces/IYoutubeVideoStatistics";
 import { GeneralService } from "../Misc/GeneralService";
 import { HelperConstants } from "../Misc/HelperConstants";
 import { LogSeverity } from "../Misc/LogSeverity";
+import { PropertyType } from "../Misc/PropertyType";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { ConverterService } from "./ConverterService";
 import { GenericLogger } from "./GenericLogger";
-import { PropertyService, PropertyType } from "./PropertyService";
+import { PropertyService } from "./PropertyService";
 
 export class YoutubeService implements ILogable {
     private readonly _channelUrlTemplate!: string;
