@@ -1,6 +1,6 @@
-import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
 import { ICatalogSettings } from "../Interfaces/ICatalogSettings";
 import { ILogable, LogSeverity } from "../Interfaces/ILogable";
+import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
 import { CatalogSummary } from "../Models/CatalogSummary";
 import { DriveService } from "./DriveService";
 import { GenericLogger } from "./GenericLogger";

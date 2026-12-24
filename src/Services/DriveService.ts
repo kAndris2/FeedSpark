@@ -1,5 +1,5 @@
 import { IAppSettings } from "../Interfaces/IAppSettings";
-import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
+import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
 import { LogSeverity } from "../Interfaces/ILogable";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
 import { AppSettings } from "../Models/AppSettings";

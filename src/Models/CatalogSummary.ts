@@ -1,4 +1,4 @@
-import { CatalogItemUnion } from "../Interfaces/ICatalogItem";
+import { CatalogItemUnion } from "../Misc/CatalogItemUnion";
 import { ICatalogSummary } from "../Interfaces/ICatalogSummary";
 import { ISummary } from "../Interfaces/ISummary";
 
