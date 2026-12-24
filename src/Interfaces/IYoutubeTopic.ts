@@ -1,4 +1,4 @@
-import { IYoutubeTopicAiSettings } from "./IYoutubeSettings";
+import { IYoutubeTopicAiSettings } from "./IYoutubeTopicAiSettings";
 
 export interface IYoutubeTopic {
     name: string;
