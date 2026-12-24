@@ -1,4 +1,4 @@
-import { ITitleInfo } from "./ITitleInfo";
+import { ICatalogTitleInfo } from "./ICatalogTitleInfo";
 
 export interface IVideoCatalogItem {
     $type: string;
@@ -7,6 +7,6 @@ export interface IVideoCatalogItem {
     backdropUrl: string;
     rate: number;
     genres: string[];
-    titleInfo: ITitleInfo;
+    titleInfo: ICatalogTitleInfo;
     language: string;
 }
