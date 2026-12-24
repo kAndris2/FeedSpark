@@ -8,7 +8,7 @@ import { LogSeverity } from "../Misc/LogSeverity";
 import { PropertyType } from "../Misc/PropertyType";
 import { RssNamespaceProvider } from "../Misc/RssNamespaceProvider";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
-import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
+import { ClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
 import { XmlElement } from "../Models/XmlElement";
 import { YoutubeSettings } from "../Models/YoutubeSettings";
 import { YoutubeSummary } from "../Models/YoutubeSummary";

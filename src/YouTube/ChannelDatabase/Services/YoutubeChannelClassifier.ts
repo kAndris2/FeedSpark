@@ -1,13 +1,13 @@
 import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
-import { ILogable } from "../Interfaces/ILogable";
-import { IYoutubeChannel } from "../Interfaces/IYoutubeChannel";
-import { IYoutubeTopicSettings } from "../Interfaces/IYoutubeTopicSettings";
-import { LogSeverity } from "../Misc/LogSeverity";
+import { ILogable } from "../../../Interfaces/ILogable";
+import { IYoutubeChannel } from "../../../Interfaces/IYoutubeChannel";
+import { IYoutubeTopicSettings } from "../../../Interfaces/IYoutubeTopicSettings";
+import { LogSeverity } from "../../../Misc/LogSeverity";
 import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
-import { GenericLogger } from "./GenericLogger";
-import { YoutubeAiService } from "./YoutubeAiService";
-import { YoutubeDriveService } from "./YoutubeDriveService";
-import { YoutubeService } from "./YoutubeService";
+import { GenericLogger } from "../../../Services/GenericLogger";
+import { YoutubeAiService } from "../../../Services/YoutubeAiService";
+import { YoutubeDriveService } from "../../../Services/YoutubeDriveService";
+import { YoutubeService } from "../../../Services/YoutubeService";
 
 export class YoutubeChannelClassifier implements ILogable {
     private readonly _settings: IYoutubeTopicSettings;

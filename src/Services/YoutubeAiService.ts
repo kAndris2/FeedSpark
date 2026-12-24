@@ -1,10 +1,10 @@
 import { IAiStudioSettings } from "../Interfaces/IAiStudioSettings";
-import { IClassifiedYoutubeChannelDatabase } from "../Interfaces/IClassifiedYoutubeChannelDatabase";
 import { IYoutubeTopicAiSettings } from "../Interfaces/IYoutubeTopicAiSettings";
 import { LogSeverity } from "../Misc/LogSeverity";
 import { PropertyType } from "../Misc/PropertyType";
 import { ScriptPropertiesKeyVault } from "../Misc/ScriptPropertiesKeyVault";
-import { ClassifiedYoutubeChannelDatabase } from "../Models/ClassifiedYoutubeChannelDatabase";
+import { IClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Interfaces/IClassifiedYoutubeChannelDatabase";
+import { ClassifiedYoutubeChannelDatabase } from "../YouTube/ChannelDatabase/Models/ClassifiedYoutubeChannelDatabase";
 import { AiStudioServiceBase } from "./AiStudioServiceBase";
 import { GenericLogger } from "./GenericLogger";
 import { PropertyService } from "./PropertyService";
